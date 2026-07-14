@@ -1,0 +1,16 @@
+{
+  "generated_at": "2026-07-14",
+  "market_mix_pct": {
+    "Data Governance": 54,
+    "AI & Data Governance": 24,
+    "Adjacent Data Leadership": 16,
+    "Governance + Security / Privacy": 6
+  },
+  "telemetry": {
+    "roles_screened_against_written_criteria": 66,
+    "written_evaluations_on_file": 29,
+    "applications_submitted_without_human_signoff": 0,
+    "controls_added_from_incidents": 3,
+    "instruction_set_version": "2026-07-10-r2"
+  }
+}

@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance by Design — Rich Bielonko</title>
+<meta name="description" content="How I ran my job search as a governed AI system: five design decisions and the data & AI governance principles behind them.">
+<style>
+  :root{
+    --page:#f9f9f7; --surface:#fcfcfb;
+    --ink:#0b0b0b; --ink-2:#52514e; --ink-muted:#898781;
+    --hairline:#e1e0d9; --baseline:#c3c2b7;
+    --border:rgba(11,11,11,.10);
+    --accent:#2a78d6;
+    --s1:#2a78d6; --s2:#1baf7a; --s3:#eda100; --s4:#008300;
+    --gate:#4a3aa7;
+    --good:#006300;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --page:#0d0d0d; --surface:#1a1a19;
+      --ink:#ffffff; --ink-2:#c3c2b7; --ink-muted:#898781;
+      --hairline:#2c2c2a; --baseline:#383835;
+      --border:rgba(255,255,255,.10);
+      --accent:#3987e5;
+      --s1:#3987e5; --s2:#199e70; --s3:#c98500; --s4:#008300;
+      --gate:#9085e9;
+      --good:#0ca30c;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{
+    margin:0; background:var(--page); color:var(--ink);
+    font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:880px; margin:0 auto; padding:0 20px}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* ---------- header ---------- */
+  header{padding:34px 0 6px}
+  .masthead{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; justify-content:space-between}
+  .name{font-size:20px; font-weight:650; letter-spacing:.01em}
+  .name span{color:var(--ink-2); font-weight:450}
+  .meta-links{font-size:14px; color:var(--ink-muted)}
+  h1{font-size:clamp(26px,4.6vw,38px); line-height:1.15; letter-spacing:-.015em; margin:26px 0 10px; font-weight:700}
+  .kicker{color:var(--ink-2); font-size:17px; max-width:46em; margin:0 0 6px}
+  .readtime{font-size:13px; color:var(--ink-muted); margin:14px 0 0}
+  .readtime b{color:var(--ink-2); font-weight:600}
+
+  section{padding:30px 0}
+  h2{font-size:13px; font-weight:650; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-muted); margin:0 0 16px}
+  .rule{border:0; border-top:1px solid var(--hairline); margin:8px 0}
+
+  /* ---------- diagram ---------- */
+  .panel{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:18px 14px 10px; overflow-x:auto}
+  .panel svg{min-width:700px}
+  .diagram-hint{font-size:13px; color:var(--ink-muted); text-align:center; margin:6px 0 2px}
+  svg{display:block; width:100%; height:auto}
+  .lane-label{font-size:11px; font-weight:650; letter-spacing:.08em; fill:var(--ink-muted)}
+  .node rect{fill:var(--page); stroke:var(--baseline); stroke-width:1; rx:7}
+  .node text{font-size:12.5px; fill:var(--ink); font-weight:550}
+  .node .sub{font-size:10.5px; fill:var(--ink-muted); font-weight:450}
+  .gate polygon{fill:var(--surface); stroke:var(--gate); stroke-width:1.6}
+  .gate text{font-size:11.5px; fill:var(--ink); font-weight:600}
+  .gate .sub{font-size:10.5px; fill:var(--ink-muted); font-weight:450}
+  .flow{fill:none; stroke:var(--baseline); stroke-width:1.6}
+  .flow.animated{stroke-dasharray:5 5; animation:dash 24s linear infinite}
+  @keyframes dash{to{stroke-dashoffset:-480}}
+  @media (prefers-reduced-motion: reduce){ .flow.animated{animation:none} }
+  .arrowhead{fill:var(--baseline)}
+  .lane-rule{stroke:var(--hairline); stroke-width:1}
+  .badge{cursor:pointer}
+  .badge circle{fill:var(--accent); stroke:var(--surface); stroke-width:2; transition:transform .15s ease}
+  .badge text{fill:#fff; font-size:11.5px; font-weight:700; pointer-events:none}
+  .badge:hover circle, .badge:focus-visible circle{filter:brightness(1.12)}
+  .badge:focus-visible{outline:2px solid var(--accent); outline-offset:2px; border-radius:50%}
+
+  /* ---------- cases ---------- */
+  .case{background:var(--surface); border:1px solid var(--border); border-radius:12px; margin:0 0 12px; overflow:hidden; scroll-margin-top:18px}
+  .case.flash{box-shadow:0 0 0 2px var(--accent)}
+  .case-head{
+    display:flex; align-items:center; gap:14px; width:100%;
+    background:none; border:0; padding:16px 18px; cursor:pointer; text-align:left;
+    color:var(--ink); font:inherit;
+  }
+  .case-num{
+    flex:none; width:28px; height:28px; border-radius:50%;
+    background:var(--accent); color:#fff; font-size:13px; font-weight:700;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .case-title{font-size:16.5px; font-weight:650; line-height:1.3}
+  .case-tag{display:block; font-size:12.5px; color:var(--ink-muted); font-weight:500; margin-top:2px}
+  .chev{margin-left:auto; flex:none; color:var(--ink-muted); transition:transform .2s ease}
+  .case[data-open="true"] .chev{transform:rotate(90deg)}
+  .case-body{display:none; padding:0 18px 18px 60px; color:var(--ink-2)}
+  .case[data-open="true"] .case-body{display:block}
+  .case-body h3{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); margin:14px 0 4px; font-weight:650}
+  .case-body p{margin:4px 0 0}
+  .case-body .origin{font-size:13.5px; color:var(--ink-muted); border-left:2px solid var(--hairline); padding-left:10px; margin-top:14px}
+  .case-body q{font-style:italic}
+  @media (max-width:560px){ .case-body{padding-left:18px} }
+
+  /* ---------- metrics ---------- */
+  .metrics-grid{display:grid; grid-template-columns:minmax(240px,330px) 1fr; gap:18px; align-items:stretch}
+  @media (max-width:680px){ .metrics-grid{grid-template-columns:1fr} }
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px}
+  .card h3{margin:0 0 2px; font-size:14.5px; font-weight:650}
+  .card .cap{font-size:12.5px; color:var(--ink-muted); margin:0 0 10px}
+  .donut-wrap{display:flex; flex-direction:column; align-items:center; gap:10px}
+  .legend{width:100%; font-size:13.5px}
+  .legend-row{display:flex; align-items:center; gap:8px; padding:4px 2px; border-radius:6px}
+  .legend-row.hl{background:var(--page)}
+  .swatch{flex:none; width:10px; height:10px; border-radius:3px}
+  .legend-row .pct{margin-left:auto; font-weight:650; color:var(--ink)}
+  .legend-row .lab{color:var(--ink-2)}
+  .tiles{display:grid; grid-template-columns:repeat(2,1fr); gap:10px}
+  @media (max-width:420px){ .tiles{grid-template-columns:1fr} }
+  .tile{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:14px 16px; display:flex; flex-direction:column; justify-content:flex-end}
+  .tile .label{font-size:12.5px; color:var(--ink-muted); line-height:1.35; order:1; margin-top:6px}
+  .tile .value{font-size:34px; font-weight:650; line-height:1.1; order:0}
+  .tile .value.zero{color:var(--good)}
+  .tile .note{font-size:11.5px; color:var(--ink-muted); order:2; margin-top:2px; font-style:italic}
+  .provenance{font-size:12.5px; color:var(--ink-muted); margin-top:14px; line-height:1.55}
+  details.tableview{margin-top:10px; font-size:13.5px}
+  details.tableview summary{cursor:pointer; color:var(--accent); font-size:13px}
+  table{border-collapse:collapse; margin-top:8px; width:100%}
+  th,td{text-align:left; padding:5px 10px 5px 0; border-bottom:1px solid var(--hairline); font-size:13.5px; color:var(--ink-2)}
+  th{color:var(--ink-muted); font-weight:600; font-size:12px; letter-spacing:.05em; text-transform:uppercase}
+  td.num{font-variant-numeric:tabular-nums; text-align:right; padding-right:0}
+  th.num{text-align:right; padding-right:0}
+
+  footer{padding:8px 0 46px; color:var(--ink-muted); font-size:13.5px}
+  footer .sig{color:var(--ink-2)}
+  .donut-seg{cursor:pointer; transition:opacity .15s ease}
+  .donut-center-num{font-size:26px; font-weight:650; fill:var(--ink)}
+  .donut-center-lab{font-size:10.5px; fill:var(--ink-muted)}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="masthead">
+    <div class="name">Rich Bielonko <span>— Data &amp; AI Governance Leader</span></div>
+    <div class="meta-links"><a href="https://www.linkedin.com/in/richard-bielonko/" rel="me">LinkedIn ↗</a></div>
+  </div>
+  <hr class="rule">
+  <h1>Governance by design: I ran my job search as a governed AI system</h1>
+  <p class="kicker">
+    An AI agent operates my job search — sourcing, screening, evaluating, drafting — under written policy,
+    with human approval at every consequential step. This page walks through five design decisions and the
+    data &amp; AI governance principles behind them. It's a working system, not a thought experiment:
+    the metrics at the bottom are generated from its live system of record.
+  </p>
+  <p class="readtime"><b>≈ 5 minute read.</b> Click any numbered marker in the diagram to jump to that design decision.</p>
+</header>
+
+<section class="wrap" id="system">
+  <h2>The system</h2>
+  <div class="panel">
+    <svg viewBox="0 0 940 430" role="img" aria-labelledby="diagTitle diagDesc">
+      <title id="diagTitle">Workflow diagram of the governed job-search system</title>
+      <desc id="diagDesc">Three lanes. Top: the AI agent sources, screens, evaluates roles, drafts application edits, and monitors. Middle: the human owner decides apply-or-decline, reviews and submits, and approves rule changes. Bottom: a single system of record with a derived pipeline view, versioned instructions, and a weekly reconciliation audit. Numbered markers link to the five case studies.</desc>
+
+      <defs>
+        <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0,0.5 L7.5,4 L0,7.5 Z" class="arrowhead"/>
+        </marker>
+      </defs>
+
+      <!-- lane separators + labels -->
+      <text x="16" y="24" class="lane-label">AI AGENT — OPERATES</text>
+      <line x1="16" y1="148" x2="924" y2="148" class="lane-rule"/>
+      <text x="16" y="172" class="lane-label">HUMAN OWNER — DECIDES &amp; ACCOUNTABLE</text>
+      <line x1="16" y1="282" x2="924" y2="282" class="lane-rule"/>
+      <text x="16" y="306" class="lane-label">GOVERNED STATE &amp; CONTROLS</text>
+
+      <!-- ===== top lane: agent ===== -->
+      <g class="node"><rect x="20" y="52" width="128" height="62"/>
+        <text x="84" y="78" text-anchor="middle">Sources</text>
+        <text x="84" y="95" text-anchor="middle" class="sub">boards · watchlists · news</text></g>
+      <g class="node"><rect x="188" y="52" width="140" height="62"/>
+        <text x="258" y="78" text-anchor="middle">Intake &amp; screen</text>
+        <text x="258" y="95" text-anchor="middle" class="sub">daily · written criteria</text></g>
+      <g class="node"><rect x="368" y="52" width="150" height="62"/>
+        <text x="443" y="78" text-anchor="middle">Fit evaluation</text>
+        <text x="443" y="95" text-anchor="middle" class="sub">scored vs. written spec</text></g>
+      <g class="node"><rect x="562" y="52" width="160" height="62"/>
+        <text x="642" y="78" text-anchor="middle">Application drafting</text>
+        <text x="642" y="95" text-anchor="middle" class="sub">one change at a time</text></g>
+      <g class="node"><rect x="766" y="52" width="154" height="62"/>
+        <text x="843" y="78" text-anchor="middle">Monitor &amp; audit</text>
+        <text x="843" y="95" text-anchor="middle" class="sub">reconciliation · drift</text></g>
+
+      <path class="flow animated" d="M148 83 H186" marker-end="url(#arr)"/>
+      <path class="flow animated" d="M328 83 H366" marker-end="url(#arr)"/>
+      <path class="flow animated" d="M722 83 H764" marker-end="url(#arr)"/>
+
+      <!-- ===== middle lane: human gates ===== -->
+      <g class="gate"><polygon points="443,182 519,222 443,262 367,222"/>
+        <text x="443" y="218" text-anchor="middle">Apply / decline</text>
+        <text x="443" y="234" text-anchor="middle" class="sub">human decision</text></g>
+      <g class="gate"><polygon points="642,182 722,222 642,262 562,222"/>
+        <text x="642" y="218" text-anchor="middle">Review &amp; submit</text>
+        <text x="642" y="234" text-anchor="middle" class="sub">human submits</text></g>
+      <g class="gate"><polygon points="180,182 262,222 180,262 98,222"/>
+        <text x="180" y="218" text-anchor="middle">Rule changes</text>
+        <text x="180" y="234" text-anchor="middle" class="sub">approval required</text></g>
+
+      <!-- vertical flows: evaluate -> gate -> drafting -> gate -->
+      <path class="flow animated" d="M443 114 V180" marker-end="url(#arr)"/>
+      <path class="flow animated" d="M519 222 H540 V83 H560" marker-end="url(#arr)"/>
+      <path class="flow animated" d="M642 114 V180" marker-end="url(#arr)"/>
+      <!-- criteria approval feeds back up to screen/eval -->
+      <path class="flow" d="M180 182 V132 H258 V116" marker-end="url(#arr)"/>
+      <!-- approved rule changes become new instruction versions -->
+      <path class="flow" d="M180 264 V328" marker-end="url(#arr)"/>
+
+      <!-- ===== bottom lane: state & controls ===== -->
+      <g class="node"><rect x="330" y="330" width="180" height="66"/>
+        <text x="420" y="356" text-anchor="middle">System of record</text>
+        <text x="420" y="373" text-anchor="middle" class="sub">one file owns role status</text></g>
+      <g class="node"><rect x="576" y="330" width="150" height="66"/>
+        <text x="651" y="356" text-anchor="middle">Derived views</text>
+        <text x="651" y="373" text-anchor="middle" class="sub">human-readable pipeline</text></g>
+      <g class="node"><rect x="86" y="330" width="188" height="66"/>
+        <text x="180" y="356" text-anchor="middle">Versioned instructions</text>
+        <text x="180" y="373" text-anchor="middle" class="sub">PROMPT-VERSION · drift check</text></g>
+
+      <path class="flow animated" d="M510 363 H574" marker-end="url(#arr)"/>
+      <!-- gates write to SoR -->
+      <path class="flow" d="M443 264 V328" marker-end="url(#arr)"/>
+      <path class="flow" d="M642 264 L470 328" marker-end="url(#arr)"/>
+      <!-- reconciliation loop: monitor reads state & views -->
+      <path class="flow" d="M843 114 V363 H728" marker-end="url(#arr)"/>
+
+      <!-- ===== numbered case badges ===== -->
+      <g class="badge" data-case="1" role="button" tabindex="0" aria-label="Case 1: one system of record, verified writes"><circle cx="510" cy="330" r="12"/><text x="510" y="334.5" text-anchor="middle">1</text></g>
+      <g class="badge" data-case="2" role="button" tabindex="0" aria-label="Case 2: human approval gates"><circle cx="443" cy="182" r="12"/><text x="443" y="186.5" text-anchor="middle">2</text></g>
+      <g class="badge" data-case="2" role="button" tabindex="0" aria-label="Case 2: human approval gates (submission)"><circle cx="642" cy="182" r="12"/><text x="642" y="186.5" text-anchor="middle">2</text></g>
+      <g class="badge" data-case="3" role="button" tabindex="0" aria-label="Case 3: evidence standards at intake"><circle cx="328" cy="52" r="12"/><text x="328" y="56.5" text-anchor="middle">3</text></g>
+      <g class="badge" data-case="4" role="button" tabindex="0" aria-label="Case 4: claims lineage in drafting"><circle cx="722" cy="52" r="12"/><text x="722" y="56.5" text-anchor="middle">4</text></g>
+      <g class="badge" data-case="5" role="button" tabindex="0" aria-label="Case 5: versioned instructions and drift detection"><circle cx="274" cy="330" r="12"/><text x="274" y="334.5" text-anchor="middle">5</text></g>
+    </svg>
+    <p class="diagram-hint">Diamonds are human gates. Numbered markers open the design decision behind that control.</p>
+  </div>
+</section>
+
+<section class="wrap" id="cases">
+  <h2>Five design decisions</h2>
+
+  <article class="case" id="case-1" data-open="false">
+    <button class="case-head" aria-expanded="false" aria-controls="body-1">
+      <span class="case-num">1</span>
+      <span class="case-title">One system of record. Everything else is derived — and audited against it.
+        <span class="case-tag">Data architecture · authority &amp; reconciliation</span></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="case-body" id="body-1">
+      <h3>The design decision</h3>
+      <p>One file is the system of record for every role I've ever screened — its existence and its status.
+      The human-readable pipeline view is defined, in writing, as <q>a derivable subset</q> of that record.
+      I granted it exactly one permission: recording my annotations. Everything else defers to the record.
+      Every write follows the same discipline: first create a backup, then write to the record, validate what
+      was written, and only then update the derived views and report. Two writers never run at the same time.
+      Once a week, an audit rebuilds what the pipeline view <em>should</em> say from the record and compares
+      it against what it actually says.</p>
+      <h3>The principle</h3>
+      <p>Single source of truth with controlled derivation. And a rule I insist on:
+      <q>an omitted check and a clean check must never look the same.</q> A clean audit says
+      "0 discrepancies" out loud. Silence is not evidence of health.</p>
+      <h3>At enterprise scale</h3>
+      <p>This is the golden-source pattern — certified master data, derived views, reconciliation as a
+      detective control. Most programs have the diagram. Fewer have the write discipline. Almost none enforce
+      the explicit-zero rule, and that rule is the difference between monitoring and assuming.</p>
+      <p class="origin">Origin: the write discipline was hardened after a real failure — two processes wrote
+      at the same time and corrupted the record. The fix became a written control, not a reminder to be careful.</p>
+    </div>
+  </article>
+
+  <article class="case" id="case-2" data-open="false">
+    <button class="case-head" aria-expanded="false" aria-controls="body-2">
+      <span class="case-num">2</span>
+      <span class="case-title">Human approval sits exactly where consequences are irreversible.
+        <span class="case-tag">AI governance · risk-tiered human oversight</span></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="case-body" id="body-2">
+      <h3>The design decision</h3>
+      <p>The agent screens dozens of roles, scores them against my written criteria, and drafts evaluations and
+      tailoring proposals. I let it do all of that autonomously because those actions are reversible and
+      auditable. I did not grant it the ability to submit an application, send outreach, post publicly, or
+      change its own evaluation criteria. A role is marked "applied" only on my explicit confirmation — never
+      on the agent's say-so. The networking workflow goes further: a written rule prohibits the agent from
+      drafting outreach copy at all, even when asked in the moment, because my voice to another human is not
+      delegable.</p>
+      <h3>The principle</h3>
+      <p>Placing the human in the loop is a risk decision, not a preference. Map every action the system can
+      take, tier them by irreversibility and reputational exposure, and write the gates into policy — so
+      oversight doesn't depend on anyone's discipline on a busy day. Automation earns autonomy only where
+      mistakes are cheap to detect and cheap to undo.</p>
+      <h3>At enterprise scale</h3>
+      <p>This is the core move of NIST AI RMF-style governance: oversight tiered by impact. The hard design
+      work isn't deciding <em>whether</em> a human belongs in the loop — it's deriving <em>where</em> from
+      the consequences.</p>
+    </div>
+  </article>
+
+  <article class="case" id="case-3" data-open="false">
+    <button class="case-head" aria-expanded="false" aria-controls="body-3">
+      <span class="case-num">3</span>
+      <span class="case-title">No silent defaults: a status changes only on positive evidence.
+        <span class="case-tag">Data quality · evidence-based state</span></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="case-body" id="body-3">
+      <h3>The design decision</h3>
+      <p>Job postings live on ATS platforms that return near-empty pages to automated retrieval. So I wrote
+      the retrieval protocol around one rule: an empty result means <q>retrieval failed</q> — it never means
+      <q>posting gone</q>. Recording a posting as closed requires positive evidence — an explicit "no longer
+      accepting applications" on the fully loaded page, or a 404 — and the record must name the evidence seen.
+      When verification fails, the status is written as "unconfirmed." It is never defaulted to "open" just
+      because open is convenient.</p>
+      <h3>The principle</h3>
+      <p>Most data quality failures at scale are silent defaults — an unknown quietly converted into the most
+      convenient value. Validity and currency aren't properties you assume. They're properties you prove.
+      An honest "unconfirmed" beats a plausible "open."</p>
+      <h3>At enterprise scale</h3>
+      <p>The same rule governs reference data, KYC status, and control attestations: state changes require
+      recorded evidence, and "we couldn't verify" is a first-class value — not something rounded to whatever
+      keeps the dashboard green.</p>
+      <p class="origin">Origin: adopted after a closed listing was reported as open. I generalized the failure
+      into a written protocol with an escalation path — not a patch for one website.</p>
+    </div>
+  </article>
+
+  <article class="case" id="case-4" data-open="false">
+    <button class="case-head" aria-expanded="false" aria-controls="body-4">
+      <span class="case-num">4</span>
+      <span class="case-title">Every claim traces to a governed source — including claims about myself.
+        <span class="case-tag">Lineage &amp; provenance · controlled copies</span></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="case-body" id="body-4">
+      <h3>The design decision</h3>
+      <p>I allow exactly one source for any quantified claim about my own work: a single library of verified
+      accomplishments. Resumes, LinkedIn, this page — all of it draws from that library. Numbers are never
+      inflated, approximated, or moved between career eras. Every application starts from a single master
+      resume; every tailoring edit is recorded, and the final PDF is verified against that change record
+      before I submit. Tailored copies are outputs, never inputs: no application is ever built from another
+      application's resume.</p>
+      <h3>The principle</h3>
+      <p>Lineage and provenance, applied without exemption. The quiet rule is the one that matters: outputs
+      are never inputs. That's what prevents gradual drift — a claim mutating slightly across ten copies until
+      nobody can say where it came from. Version numbers alone never catch it.</p>
+      <h3>At enterprise scale</h3>
+      <p>This is regulated-reporting discipline: figures trace to certified sources, changes are documented,
+      and releases are verified against the change record. I hold my own resume to that standard. Regulatory
+      reporting deserves nothing less.</p>
+    </div>
+  </article>
+
+  <article class="case" id="case-5" data-open="false">
+    <button class="case-head" aria-expanded="false" aria-controls="body-5">
+      <span class="case-num">5</span>
+      <span class="case-title">The AI's instructions are versioned — and checked for drift in production.
+        <span class="case-tag">AI governance · policy versioning &amp; drift detection</span></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="case-body" id="body-5">
+      <h3>The design decision</h3>
+      <p>Every scheduled task the agent runs carries a version stamp — literally a PROMPT-VERSION line in its
+      instructions. The copy the scheduler actually executes must match the source document word for word.
+      Every run reports the version it executed, and a weekly check compares those reports against the
+      source — a mismatch means a stale deployment that must be corrected. I also require each run to re-read
+      its written policy at the start, under a simple rule: <q>this run has no memory of prior runs.</q>
+      Behavior traces to the current written version — never to memory of what worked last week.</p>
+      <h3>The principle</h3>
+      <p>An AI system's instructions are policy, and policy needs version control, deployment verification, and
+      drift monitoring. "What is the system actually running?" should be answerable from evidence — because
+      "nothing changed" is the most confidently spoken sentence in the history of broken systems.</p>
+      <h3>At enterprise scale</h3>
+      <p>Approved-versus-deployed drift is the signature failure mode of enterprise AI: the instructions someone
+      approved in March are not the instructions running in July, and no one can prove it either way. The
+      countermeasure is boring, and it works — version stamps, runtime self-reporting, scheduled comparison.</p>
+    </div>
+  </article>
+</section>
+
+<section class="wrap" id="live">
+  <h2>Live, from the system of record</h2>
+  <div class="metrics-grid">
+    <div class="card">
+      <h3>Where I'm focused</h3>
+      <p class="cap">Share of fully evaluated roles, by role type</p>
+      <div class="donut-wrap">
+        <svg id="donut" viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Donut chart of evaluated roles by role type. Values are in the legend and table below."></svg>
+        <div class="legend" id="legend" aria-hidden="false"></div>
+      </div>
+      <details class="tableview">
+        <summary>View as table</summary>
+        <table id="mixTable"><thead><tr><th>Role type</th><th class="num">Share</th></tr></thead><tbody></tbody></table>
+      </details>
+    </div>
+    <div>
+      <div class="tiles" id="tiles"></div>
+      <p class="provenance" id="provenance"></p>
+    </div>
+  </div>
+  <p class="provenance">
+    <strong style="color:var(--ink-2)">How these numbers are governed:</strong> a deterministic script derives them from the live state
+    file under written redaction rules — no employer names, no compensation data, no application outcomes,
+    market mix as percentages only. Classification is keyword-based and auditable. And true to case #2: the
+    output is reviewed by a human before it's published.
+  </p>
+</section>
+
+<footer class="wrap">
+  <hr class="rule">
+  <p><span class="sig">Rich Bielonko — Data &amp; AI Governance Leader</span> ·
+    <a href="https://www.linkedin.com/in/richard-bielonko/" rel="me">LinkedIn ↗</a></p>
+  <p>Built and governed by me; operated day-to-day by an AI agent under the controls described above.
+  This page is part of the system it describes.</p>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* Baked-in fallback so the page renders when stats.json is unreachable
+     (e.g., opened as a local file). Kept in sync by generate_stats.py at publish time. */
+  var FALLBACK = /*FALLBACK-START*/{
+    "generated_at": "2026-07-14",
+    "market_mix_pct": {
+        "Data Governance": 54,
+        "AI & Data Governance": 24,
+        "Adjacent Data Leadership": 16,
+        "Governance + Security / Privacy": 6
+    },
+    "telemetry": {
+        "roles_screened_against_written_criteria": 66,
+        "written_evaluations_on_file": 29,
+        "applications_submitted_without_human_signoff": 0,
+        "controls_added_from_incidents": 3,
+        "instruction_set_version": "2026-07-10-r2"
+    }
+}/*FALLBACK-END*/;
+
+  var SERIES = ["var(--s1)","var(--s2)","var(--s3)","var(--s4)"];
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- case cards ---------- */
+  function setOpen(card, open){
+    card.dataset.open = String(open);
+    card.querySelector(".case-head").setAttribute("aria-expanded", String(open));
+  }
+  document.querySelectorAll(".case").forEach(function(card){
+    card.querySelector(".case-head").addEventListener("click", function(){
+      setOpen(card, card.dataset.open !== "true");
+    });
+  });
+
+  /* ---------- diagram badges ---------- */
+  function goToCase(n){
+    var card = document.getElementById("case-" + n);
+    if(!card) return;
+    setOpen(card, true);
+    card.scrollIntoView({behavior: reduceMotion ? "auto" : "smooth", block: "start"});
+    card.classList.add("flash");
+    setTimeout(function(){ card.classList.remove("flash"); }, 1600);
+  }
+  document.querySelectorAll(".badge").forEach(function(b){
+    b.addEventListener("click", function(){ goToCase(b.dataset.case); });
+    b.addEventListener("keydown", function(e){
+      if(e.key === "Enter" || e.key === " "){ e.preventDefault(); goToCase(b.dataset.case); }
+    });
+  });
+
+  /* ---------- donut ---------- */
+  function polar(cx, cy, r, deg){
+    var rad = (deg - 90) * Math.PI / 180;
+    return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
+  }
+  function arcPath(cx, cy, r, a0, a1){
+    var s = polar(cx, cy, r, a0), e = polar(cx, cy, r, a1);
+    var large = (a1 - a0) > 180 ? 1 : 0;
+    return "M " + s[0] + " " + s[1] + " A " + r + " " + r + " 0 " + large + " 1 " + e[0] + " " + e[1];
+  }
+  function renderDonut(mix){
+    var svg = document.getElementById("donut");
+    var legend = document.getElementById("legend");
+    var tbody = document.querySelector("#mixTable tbody");
+    svg.innerHTML = ""; legend.innerHTML = ""; tbody.innerHTML = "";
+    var entries = Object.keys(mix).map(function(k){ return [k, mix[k]]; })
+                        .sort(function(a,b){ return b[1] - a[1]; });
+    var total = entries.reduce(function(s,e){ return s + e[1]; }, 0) || 100;
+    var cx = 100, cy = 100, r = 74, stroke = 30;
+    var gapDeg = 3;                      /* ~2px surface gap at this radius */
+    var angle = 0;
+    var ns = "http://www.w3.org/2000/svg";
+
+    entries.forEach(function(entry, i){
+      var frac = entry[1] / total;
+      var sweep = frac * 360;
+      var a0 = angle + gapDeg / 2, a1 = angle + sweep - gapDeg / 2;
+      if(a1 <= a0){ a1 = a0 + 0.5; }     /* keep tiny segments visible */
+      var p = document.createElementNS(ns, "path");
+      p.setAttribute("d", arcPath(cx, cy, r, a0, a1));
+      p.setAttribute("fill", "none");
+      p.setAttribute("stroke", SERIES[i % SERIES.length]);
+      p.setAttribute("stroke-width", stroke);
+      p.setAttribute("class", "donut-seg");
+      p.setAttribute("data-i", i);
+      svg.appendChild(p);
+      var t = document.createElementNS(ns, "title");
+      t.textContent = entry[0] + " — " + entry[1] + "%";
+      p.appendChild(t);
+      angle += sweep;
+
+      /* legend row (visible values = the relief channel) */
+      var row = document.createElement("div");
+      row.className = "legend-row"; row.dataset.i = i;
+      row.innerHTML = '<span class="swatch" style="background:' + SERIES[i % SERIES.length] + '"></span>' +
+                      '<span class="lab"></span><span class="pct"></span>';
+      row.querySelector(".lab").textContent = entry[0];
+      row.querySelector(".pct").textContent = entry[1] + "%";
+      legend.appendChild(row);
+
+      var tr = document.createElement("tr");
+      tr.innerHTML = "<td></td><td class='num'></td>";
+      tr.children[0].textContent = entry[0];
+      tr.children[1].textContent = entry[1] + "%";
+      tbody.appendChild(tr);
+    });
+
+    /* center label */
+    var n1 = document.createElementNS(ns, "text");
+    n1.setAttribute("x", cx); n1.setAttribute("y", cy - 2);
+    n1.setAttribute("text-anchor", "middle");
+    n1.setAttribute("class", "donut-center-num");
+    n1.textContent = entries.length ? entries[0][1] + "%" : "";
+    var n2 = document.createElementNS(ns, "text");
+    n2.setAttribute("x", cx); n2.setAttribute("y", cy + 16);
+    n2.setAttribute("text-anchor", "middle");
+    n2.setAttribute("class", "donut-center-lab");
+    n2.textContent = entries.length ? entries[0][0] : "";
+    svg.appendChild(n1); svg.appendChild(n2);
+
+    /* hover linking: segment <-> legend */
+    function hl(i, on){
+      svg.querySelectorAll(".donut-seg").forEach(function(seg){
+        seg.style.opacity = (on && seg.dataset.i !== String(i)) ? .35 : 1;
+      });
+      legend.querySelectorAll(".legend-row").forEach(function(row){
+        row.classList.toggle("hl", on && row.dataset.i === String(i));
+      });
+    }
+    svg.querySelectorAll(".donut-seg").forEach(function(seg){
+      seg.addEventListener("mouseenter", function(){ hl(seg.dataset.i, true); });
+      seg.addEventListener("mouseleave", function(){ hl(0, false); });
+    });
+    legend.querySelectorAll(".legend-row").forEach(function(row){
+      row.addEventListener("mouseenter", function(){ hl(row.dataset.i, true); });
+      row.addEventListener("mouseleave", function(){ hl(0, false); });
+    });
+
+    /* gentle sweep-in */
+    if(!reduceMotion){
+      svg.querySelectorAll(".donut-seg").forEach(function(seg){
+        var len = seg.getTotalLength();
+        seg.style.strokeDasharray = len + " " + len;
+        seg.style.strokeDashoffset = len;
+        seg.style.transition = "stroke-dashoffset .9s ease";
+      });
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){
+        svg.querySelectorAll(".donut-seg").forEach(function(seg){ seg.style.strokeDashoffset = "0"; });
+      });});
+    }
+  }
+
+  /* ---------- tiles ---------- */
+  function renderTiles(t){
+    var defs = [
+      { key:"roles_screened_against_written_criteria", label:"roles screened against written criteria" },
+      { key:"written_evaluations_on_file",             label:"written fit evaluations on file" },
+      { key:"applications_submitted_without_human_signoff", label:"applications submitted without human sign-off", note:"zero by design — see case 2", zeroGood:true },
+      { key:"controls_added_from_incidents",           label:"controls born from observed incidents" }
+    ];
+    var host = document.getElementById("tiles");
+    host.innerHTML = "";
+    defs.forEach(function(d){
+      if(!(d.key in t)) return;
+      var v = t[d.key];
+      var el = document.createElement("div");
+      el.className = "tile";
+      el.innerHTML = '<span class="value' + ((d.zeroGood && v === 0) ? " zero" : "") + '"></span>' +
+                     '<span class="label"></span>' + (d.note ? '<span class="note"></span>' : "");
+      el.querySelector(".value").textContent = v;
+      el.querySelector(".label").textContent = d.label;
+      if(d.note) el.querySelector(".note").textContent = d.note;
+      host.appendChild(el);
+    });
+  }
+
+  function renderAll(stats){
+    renderDonut(stats.market_mix_pct || {});
+    renderTiles(stats.telemetry || {});
+    var p = document.getElementById("provenance");
+    p.textContent = "Generated " + (stats.generated_at || "—") +
+      " from the live system of record · instruction set v" +
+      ((stats.telemetry || {}).instruction_set_version || "—") + ".";
+  }
+
+  fetch("stats.json", {cache: "no-store"})
+    .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+    .then(renderAll)
+    .catch(function(){ renderAll(FALLBACK); });
+})();
+</script>
+</body>
+</html>
