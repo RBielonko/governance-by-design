@@ -109,6 +109,11 @@
   .case-body h3{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-muted); margin:14px 0 4px; font-weight:650}
   .case-body p{margin:4px 0 0}
   .case-body .origin{font-size:13.5px; color:var(--ink-muted); border-left:2px solid var(--hairline); padding-left:10px; margin-top:14px}
+  .case-figure{margin:14px 0 0}
+  .case-figure a{display:block}
+  .case-figure img{display:block; width:100%; max-width:640px; height:auto; background:#fff;
+    border:1px solid var(--border); border-radius:10px}
+  .case-figure figcaption{font-size:13px; color:var(--ink-muted); margin-top:6px}
   .case-body q{font-style:italic}
   @media (max-width:560px){ .case-body{padding-left:18px} }
 
@@ -383,6 +388,19 @@
       take, tier them by irreversibility and reputational exposure, and write the gates into policy — so
       oversight doesn't depend on anyone's discipline on a busy day. Automation earns autonomy only where
       mistakes are cheap to detect and cheap to undo.</p>
+      <figure class="case-figure">
+        <a href="autonomy-ladder.png" target="_blank" rel="noopener" aria-label="Open the autonomy-ladder diagram full size">
+          <img src="autonomy-ladder.png" width="1200" height="1500" loading="lazy"
+            alt="The autonomy ladder. Three tiers of agent action ordered by irreversibility and reputational
+            exposure. Bottom tier, the agent acts on its own: screen against written criteria, score against
+            the rubric, retrieve and parse postings, flag conflicts and gaps — cheap to detect, cheap to undo.
+            A review gate above it: work leaves the system only after a human reads it. Middle tier, drafts a
+            human reads first: written evaluations, resume changesets, post copy. A human gate above that:
+            nothing crosses without explicit confirmation. Top tier, human commits only: submit an application,
+            send outreach, post publicly, change its own criteria — these cannot be rolled back.">
+        </a>
+        <figcaption>The tiering above, drawn as one picture. Click to open full size.</figcaption>
+      </figure>
       <h3>At enterprise scale</h3>
       <p>This is the core move of NIST AI RMF-style governance: oversight tiered by impact. The hard design
       work isn't deciding <em>whether</em> a human belongs in the loop — it's deriving <em>where</em> from
