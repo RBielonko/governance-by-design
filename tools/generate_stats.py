@@ -78,7 +78,10 @@ def main():
 
     prompt_version = "unknown"
     if PROMPTS.exists():
-        versions = re.findall(r"PROMPT-VERSION:\s*([\w-]+)", PROMPTS.read_text(encoding="utf-8"))
+        # Only real ISO dates count. A literal "YYYY-MM-DD" placeholder in the
+        # source sorts above every real date under max(), which silently published
+        # the placeholder as the deployed instruction-set version (fixed 2026-09-12).
+        versions = re.findall(r"PROMPT-VERSION:\s*(\d{4}-\d{2}-\d{2})", PROMPTS.read_text(encoding="utf-8"))
         if versions:
             prompt_version = max(versions)
 

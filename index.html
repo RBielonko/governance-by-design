@@ -188,34 +188,34 @@
   <h2>Executive summary — the business case</h2>
   <p class="kicker" style="font-size:16px">
     Run as a business function, this system does the work of a small analyst team — under controls most
-    programs only put on a slide. It has screened <b>194</b> roles against a single written standard,
-    produced <b>73</b> documented fit decisions, and taken <b>zero</b> consequential actions without my
+    programs only put on a slide. It has screened <b>699</b> roles against a single written standard,
+    produced <b>141</b> documented fit decisions, and taken <b>zero</b> consequential actions without my
     sign-off. The point isn't speed for its own sake; it's <em>governed throughput</em> — every decision
     consistent, evidenced, and auditable after the fact.
   </p>
 
   <div class="tiles" style="margin-top:18px">
     <div class="tile"><span class="value">1 spec</span>
-      <span class="label">one written standard applied to all 194 roles — no drifting bar, no fatigue, a documented rationale for every call</span></div>
+      <span class="label">one written standard applied to all 699 roles — no drifting bar, no fatigue, a documented rationale for every call</span></div>
     <div class="tile"><span class="value zero">0</span>
       <span class="label">consequential actions taken without human sign-off</span>
       <span class="note">control by design — see decision 2</span></div>
     <div class="tile"><span class="value">3</span>
       <span class="label">controls added the moment a real failure appeared — not after an audit</span></div>
-    <div class="tile"><span class="value">~115 hrs</span>
+    <div class="tile"><span class="value">~261 hrs</span>
       <span class="label">analyst effort returned so far</span>
-      <span class="note">modeled — about 14× the build cost</span></div>
+      <span class="note">modeled — about 13× the build cost</span></div>
   </div>
 
   <div class="card" style="border-style:dashed; margin-top:18px">
     <h3>Estimated return — modeled, not measured</h3>
     <p class="cap">Kept deliberately separate from the governed metrics further down the page.</p>
     <p style="margin:0; color:var(--ink-2)">
-      Reproducing this by hand — sourcing and screening 194 roles, writing 73 evaluations, and tailoring
-      roughly 50 applications — represents an estimated <b>115–155 hours</b> of analyst effort, using
-      deliberately conservative per-task times. The system took about <b>8 hours</b> of initial design and
-      build; it recovered that cost after roughly its first dozen roles — <b>inside the first week</b> — and
-      has returned on the order of <b>fourteen times</b> its build cost since. Every role from here is close
+      Reproducing this by hand — sourcing and screening 699 roles, writing 141 evaluations, and tailoring
+      roughly 68 applications — represents an estimated <b>261–349 hours</b> of analyst effort, using
+      deliberately conservative per-task times. The system has cost about <b>20 hours</b> of my own
+      design, build, and upkeep all told; it recovered that cost <b>within its first few dozen roles</b> and
+      has returned on the order of <b>thirteen times</b> that cost since. Every role from here is close
       to pure net return, at a consistency a manual process can't sustain.
     </p>
     <details class="tableview">
@@ -223,15 +223,15 @@
       <table>
         <thead><tr><th>Activity</th><th class="num">Count</th><th class="num">Manual each</th><th class="num">Modeled hrs</th></tr></thead>
         <tbody>
-          <tr><td>Screen a role against written criteria</td><td class="num">194</td><td class="num">15 min</td><td class="num">48.5</td></tr>
-          <tr><td>Write a full, scored fit evaluation</td><td class="num">73</td><td class="num">45 min</td><td class="num">54.8</td></tr>
-          <tr><td>Tailor and verify one application</td><td class="num">~50</td><td class="num">60 min</td><td class="num">50.0</td></tr>
-          <tr><td>Gross modeled effort</td><td class="num">—</td><td class="num">—</td><td class="num">~153</td></tr>
-          <tr><td>Less human review I still do (~25%)</td><td class="num">—</td><td class="num">—</td><td class="num">~115</td></tr>
-          <tr><td>Initial design + build (my time)</td><td class="num">—</td><td class="num">—</td><td class="num">~8</td></tr>
+          <tr><td>Screen a role against written criteria</td><td class="num">699</td><td class="num">15 min</td><td class="num">174.8</td></tr>
+          <tr><td>Write a full, scored fit evaluation</td><td class="num">141</td><td class="num">45 min</td><td class="num">105.8</td></tr>
+          <tr><td>Tailor and verify one application</td><td class="num">~68</td><td class="num">60 min</td><td class="num">68.0</td></tr>
+          <tr><td>Gross modeled effort</td><td class="num">—</td><td class="num">—</td><td class="num">~349</td></tr>
+          <tr><td>Less human review I still do (~25%)</td><td class="num">—</td><td class="num">—</td><td class="num">~261</td></tr>
+          <tr><td>Design, build + upkeep to date (my time)</td><td class="num">—</td><td class="num">—</td><td class="num">~20</td></tr>
         </tbody>
       </table>
-      <p class="provenance">Counts of 194 and 73 are governed telemetry, generated from the system of record.
+      <p class="provenance">Counts of 699 and 141 are governed telemetry, generated from the system of record.
         Per-task times and build effort are conservative estimates, not measured. This block is an
         illustrative model, not a certified metric — which is exactly why it sits apart from the numbers below.</p>
     </details>
@@ -532,19 +532,19 @@
   /* Baked-in fallback so the page renders when stats.json is unreachable
      (e.g., opened as a local file). Kept in sync by generate_stats.py at publish time. */
   var FALLBACK = /*FALLBACK-START*/{
-    "generated_at": "2026-08-05",
+    "generated_at": "2026-09-12",
     "market_mix_pct": {
-        "Data Governance": 56,
+        "Data Governance": 57,
         "AI & Data Governance": 28,
         "Adjacent Data Leadership": 11,
-        "Governance + Security / Privacy": 5
+        "Governance + Security / Privacy": 4
     },
     "telemetry": {
-        "roles_screened_against_written_criteria": 194,
-        "written_evaluations_on_file": 73,
+        "roles_screened_against_written_criteria": 699,
+        "written_evaluations_on_file": 141,
         "applications_submitted_without_human_signoff": 0,
         "controls_added_from_incidents": 3,
-        "instruction_set_version": "2026-07-30"
+        "instruction_set_version": "2026-09-05"
     }
 }/*FALLBACK-END*/;
 
