@@ -1,16 +1,16 @@
 {
-  "generated_at": "2026-09-12",
+  "generated_at": "2026-11-03",
   "market_mix_pct": {
-    "Data Governance": 57,
-    "AI & Data Governance": 28,
-    "Adjacent Data Leadership": 11,
-    "Governance + Security / Privacy": 4
+    "Data Governance": 52,
+    "AI & Data Governance": 32,
+    "Adjacent Data Leadership": 13,
+    "Governance + Security / Privacy": 3
   },
   "telemetry": {
-    "roles_screened_against_written_criteria": 699,
-    "written_evaluations_on_file": 141,
+    "roles_screened_against_written_criteria": 2972,
+    "written_evaluations_on_file": 292,
     "applications_submitted_without_human_signoff": 0,
     "controls_added_from_incidents": 3,
-    "instruction_set_version": "2026-09-05"
+    "instruction_set_version": "2026-10-31"
   }
 }
