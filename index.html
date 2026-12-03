@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Governance by Design — Rich Bielonko</title>
-<meta name="description" content="How I ran my job search as a governed AI system: five design decisions and the data & AI governance principles behind them.">
+<meta name="description" content="How I ran my job search as a governed AI system: six design decisions and the data & AI governance principles behind them.">
 <meta property="og:title" content="Governance by design — Rich Bielonko">
-<meta property="og:description" content="A job search run as a governed AI system: five design decisions, live metrics.">
+<meta property="og:description" content="A job search run as a governed AI system: six design decisions, live metrics.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://rbielonko.github.io/governance-by-design/">
 <meta property="og:image" content="https://rbielonko.github.io/governance-by-design/og-image.png">
@@ -164,7 +164,7 @@
   <h1>Governance by design: I ran my job search as a governed AI system</h1>
   <p class="kicker">
     An AI agent operates my job search — sourcing, screening, evaluating, drafting — under written policy,
-    with human approval at every consequential step. This page walks through five design decisions and the
+    with human approval at every consequential step. This page walks through six design decisions and the
     data &amp; AI governance principles behind them. It's a working system, not a thought experiment:
     the metrics at the bottom are generated from its live system of record.
   </p>
@@ -179,7 +179,7 @@
     touching at all. This page is the live public record of how that works: the permissions, the
     reasoning behind them, and the numbers, generated from the system's own logs. The design
     philosophy in one line: <em>decide the permissions before you admire the capabilities.</em>
-    If you're deciding what AI should be allowed to do in your own organization, the five design
+    If you're deciding what AI should be allowed to do in your own organization, the six design
     decisions below are the practical version of that conversation.
   </p>
 </section>
@@ -188,34 +188,34 @@
   <h2>Executive summary — the business case</h2>
   <p class="kicker" style="font-size:16px">
     Run as a business function, this system does the work of a small analyst team — under controls most
-    programs only put on a slide. It has screened <b>2,972</b> roles against a single written standard,
-    produced <b>292</b> documented fit decisions, and taken <b>zero</b> consequential actions without my
+    programs only put on a slide. It has screened <b>4,229</b> roles against a single written standard,
+    produced <b>352</b> documented fit decisions, and taken <b>zero</b> consequential actions without my
     sign-off. The point isn't speed for its own sake; it's <em>governed throughput</em> — every decision
     consistent, evidenced, and auditable after the fact.
   </p>
 
   <div class="tiles" style="margin-top:18px">
     <div class="tile"><span class="value">1 spec</span>
-      <span class="label">one written standard applied to all 2,972 roles — no drifting bar, no fatigue, a documented rationale for every call</span></div>
+      <span class="label">one written standard applied to all 4,229 roles — no drifting bar, no fatigue, a documented rationale for every call</span></div>
     <div class="tile"><span class="value zero">0</span>
       <span class="label">consequential actions taken without human sign-off</span>
       <span class="note">control by design — see decision 2</span></div>
     <div class="tile"><span class="value">3</span>
       <span class="label">controls added the moment a real failure appeared — not after an audit</span></div>
-    <div class="tile"><span class="value">~927 hrs</span>
+    <div class="tile"><span class="value">~1,255 hrs</span>
       <span class="label">analyst effort returned so far</span>
-      <span class="note">modeled — about 31× the build cost</span></div>
+      <span class="note">modeled — about 39× the build cost</span></div>
   </div>
 
   <div class="card" style="border-style:dashed; margin-top:18px">
     <h3>Estimated return — modeled, not measured</h3>
     <p class="cap">Kept deliberately separate from the governed metrics further down the page.</p>
     <p style="margin:0; color:var(--ink-2)">
-      Reproducing this by hand — sourcing and screening 2,972 roles, writing 292 evaluations, and tailoring
-      128 applications — represents an estimated <b>927–1,090 hours</b> of analyst effort, using
-      deliberately conservative per-task times. The system has cost about <b>30 hours</b> of my own
+      Reproducing this by hand — sourcing and screening 4,229 roles, writing 352 evaluations, and tailoring
+      155 applications — represents an estimated <b>1,255–1,476 hours</b> of analyst effort, using
+      deliberately conservative per-task times. The system has cost about <b>32 hours</b> of my own
       design, build, and upkeep all told; it recovered that cost <b>within its first few dozen roles</b> and
-      has returned on the order of <b>thirty times</b> that cost since. Every role from here is close
+      has returned on the order of <b>forty times</b> that cost since. Every role from here is close
       to pure net return, at a consistency a manual process can't sustain.
     </p>
     <details class="tableview">
@@ -223,16 +223,16 @@
       <table>
         <thead><tr><th>Activity</th><th class="num">Count</th><th class="num">Manual each</th><th class="num">Modeled hrs</th></tr></thead>
         <tbody>
-          <tr><td>Screen a role against written criteria</td><td class="num">2,972</td><td class="num">15 min</td><td class="num">743.0</td></tr>
-          <tr><td>Write a full, scored fit evaluation</td><td class="num">292</td><td class="num">45 min</td><td class="num">219.0</td></tr>
-          <tr><td>Tailor and verify one application</td><td class="num">128</td><td class="num">60 min</td><td class="num">128.0</td></tr>
-          <tr><td>Gross modeled effort</td><td class="num">—</td><td class="num">—</td><td class="num">~1,090</td></tr>
-          <tr><td>Less human review I still do (~10–15%, computed at 15%)</td><td class="num">—</td><td class="num">—</td><td class="num">~927</td></tr>
-          <tr><td>Design, build + upkeep to date (my time)</td><td class="num">—</td><td class="num">—</td><td class="num">~30</td></tr>
+          <tr><td>Screen a role against written criteria</td><td class="num">4,229</td><td class="num">15 min</td><td class="num">1,057.3</td></tr>
+          <tr><td>Write a full, scored fit evaluation</td><td class="num">352</td><td class="num">45 min</td><td class="num">264.0</td></tr>
+          <tr><td>Tailor and verify one application</td><td class="num">155</td><td class="num">60 min</td><td class="num">155.0</td></tr>
+          <tr><td>Gross modeled effort</td><td class="num">—</td><td class="num">—</td><td class="num">~1,476</td></tr>
+          <tr><td>Less human review I still do (~10–15%, computed at 15%)</td><td class="num">—</td><td class="num">—</td><td class="num">~1,255</td></tr>
+          <tr><td>Design, build + upkeep to date (my time)</td><td class="num">—</td><td class="num">—</td><td class="num">~32</td></tr>
         </tbody>
       </table>
-      <p class="provenance">Counts of 2,972 and 292 are governed telemetry, generated from the system of record;
-        128 is the count of application folders on file. Per-task times and build effort are conservative
+      <p class="provenance">Counts of 4,229 and 352 are governed telemetry, generated from the system of record;
+        155 is the count of application folders on file. Per-task times and build effort are conservative
         estimates, not measured. The human-review share is my own self-reported estimate of the review
         work I still do (it was 25% when first published; it has fallen as more of the preparation and
         review moved to the system). This block is an
@@ -252,7 +252,7 @@
   <div class="panel">
     <svg viewBox="0 0 940 430" role="img" aria-labelledby="diagTitle diagDesc">
       <title id="diagTitle">Workflow diagram of the governed job-search system</title>
-      <desc id="diagDesc">Three lanes. Top: the AI agent sources, screens, evaluates roles, drafts application edits, and monitors. Middle: the human owner decides apply-or-decline, reviews and submits, and approves rule changes. Bottom: a single system of record with a derived pipeline view, versioned instructions, and a weekly reconciliation audit. Numbered markers link to the five case studies.</desc>
+      <desc id="diagDesc">Three lanes. Top: the AI agent sources, screens, evaluates roles, drafts application edits, and monitors. Middle: the human owner decides apply-or-decline, reviews and submits, and approves rule changes. Bottom: a single system of record with a derived pipeline view, versioned instructions, and a weekly reconciliation audit. Numbered markers link to the six case studies.</desc>
 
       <defs>
         <marker id="arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -333,13 +333,14 @@
       <g class="badge" data-case="3" role="button" tabindex="0" aria-label="Case 3: evidence standards at intake"><circle cx="328" cy="52" r="12"/><text x="328" y="56.5" text-anchor="middle">3</text></g>
       <g class="badge" data-case="4" role="button" tabindex="0" aria-label="Case 4: claims lineage in drafting"><circle cx="722" cy="52" r="12"/><text x="722" y="56.5" text-anchor="middle">4</text></g>
       <g class="badge" data-case="5" role="button" tabindex="0" aria-label="Case 5: versioned instructions and drift detection"><circle cx="274" cy="330" r="12"/><text x="274" y="334.5" text-anchor="middle">5</text></g>
+      <g class="badge" data-case="6" role="button" tabindex="0" aria-label="Case 6: source inventory and outcome reviews"><circle cx="148" cy="52" r="12"/><text x="148" y="56.5" text-anchor="middle">6</text></g>
     </svg>
     <p class="diagram-hint">Diamonds are human gates. Numbered markers open the design decision behind that control.</p>
   </div>
 </section>
 
 <section class="wrap" id="cases">
-  <h2>Five design decisions</h2>
+  <h2>Six design decisions</h2>
 
   <article class="case" id="case-1" data-open="false">
     <button class="case-head" aria-expanded="false" aria-controls="body-1">
@@ -490,6 +491,32 @@
       countermeasure is boring, and it works — version stamps, runtime self-reporting, scheduled comparison.</p>
     </div>
   </article>
+  <article class="case" id="case-6" data-open="false">
+    <button class="case-head" aria-expanded="false" aria-controls="body-6">
+      <span class="case-num">6</span>
+      <span class="case-title">Every source earns its place, or it is retired.
+        <span class="case-tag">Data governance · external data inventory &amp; outcome reviews</span></span>
+      <span class="chev">▸</span>
+    </button>
+    <div class="case-body" id="body-6">
+      <h3>The design decision</h3>
+      <p>The agent reads postings from outside sources, and each one costs run time and review attention.
+      I keep an inventory of every source: what uses it, what share of its postings turn out to be worth
+      evaluating, and when it was last reviewed. A weekly retro and a monthly review report those figures back
+      to me, and each change goes through a written decision. Four sources have been retired so far, one was
+      adopted after a live test, one came through a 30-day watch and was kept, and one is on watch with a named concern and a decision date set in advance.</p>
+      <h3>The principle</h3>
+      <p>Data you bring in from outside is a standing cost, so it needs an owner, a measure of what it returns,
+      and a review date. Retirement rules are written before they are needed. A source that looks healthy on a
+      lifetime average can be dead on recent evidence, and a yield figure is only as good as the records behind it.</p>
+      <h3>At enterprise scale</h3>
+      <p>This is an external data inventory with use case metrics: what is bought, which use case consumes it,
+      what it returns, and when it is next reviewed. The business owner should be able to read it in a return
+      review and decide to keep, change or retire.</p>
+      <p class="origin">The full inventory, the review log and the retirement reasons are on
+      <a href="source-inventory.html">the source inventory page</a>.</p>
+    </div>
+  </article>
 </section>
 
 <section class="wrap" id="live">
@@ -535,19 +562,19 @@
   /* Baked-in fallback so the page renders when stats.json is unreachable
      (e.g., opened as a local file). Kept in sync by generate_stats.py at publish time. */
   var FALLBACK = /*FALLBACK-START*/{
-    "generated_at": "2026-11-03",
+    "generated_at": "2026-12-03",
     "market_mix_pct": {
         "Data Governance": 52,
-        "AI & Data Governance": 32,
+        "AI & Data Governance": 31,
         "Adjacent Data Leadership": 13,
-        "Governance + Security / Privacy": 3
+        "Governance + Security / Privacy": 4
     },
     "telemetry": {
-        "roles_screened_against_written_criteria": 2972,
-        "written_evaluations_on_file": 292,
+        "roles_screened_against_written_criteria": 4229,
+        "written_evaluations_on_file": 352,
         "applications_submitted_without_human_signoff": 0,
         "controls_added_from_incidents": 3,
-        "instruction_set_version": "2026-10-31"
+        "instruction_set_version": "2026-12-03"
     }
 }/*FALLBACK-END*/;
 

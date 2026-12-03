@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Source inventory and outcome reviews · Rich Bielonko</title>
+<meta name="description" content="The inventory of external sources my job search system uses, what each one returns, and the dated record of reviews that kept, changed or retired them.">
+<style>
+  :root{
+    --page:#f9f9f7; --surface:#fcfcfb;
+    --ink:#0b0b0b; --ink-2:#52514e; --ink-muted:#898781;
+    --hairline:#e1e0d9; --baseline:#c3c2b7;
+    --border:rgba(11,11,11,.10);
+    --accent:#2a78d6; --good:#006300; --warn:#8a5a00; --off:#6b6a66;
+    --good-bg:#e6f3e6; --warn-bg:#fbefd3; --off-bg:#ecebe6;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --page:#0d0d0d; --surface:#1a1a19;
+      --ink:#ffffff; --ink-2:#c3c2b7; --ink-muted:#898781;
+      --hairline:#2c2c2a; --baseline:#383835;
+      --border:rgba(255,255,255,.10);
+      --accent:#3987e5; --good:#5fd05f; --warn:#f0c25a; --off:#b5b4ad;
+      --good-bg:#10301a; --warn-bg:#3a2c08; --off-bg:#2a2a28;
+    }
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--page); color:var(--ink); font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif; -webkit-font-smoothing:antialiased}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 20px}
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  header{padding:34px 0 6px}
+  .masthead{display:flex; flex-wrap:wrap; align-items:baseline; gap:8px 16px; justify-content:space-between}
+  .name{font-size:20px; font-weight:650; letter-spacing:.01em}
+  .name span{color:var(--ink-2); font-weight:450}
+  .meta-links{font-size:14px; color:var(--ink-muted)}
+  h1{font-size:clamp(26px,4.2vw,36px); line-height:1.15; letter-spacing:-.015em; margin:26px 0 10px; font-weight:700}
+  .kicker{color:var(--ink-2); font-size:17px; max-width:50em; margin:0 0 6px}
+  section{padding:26px 0 8px}
+  h2{font-size:13px; font-weight:650; letter-spacing:.09em; text-transform:uppercase; color:var(--ink-muted); margin:0 0 14px}
+  .rule{border:0; border-top:1px solid var(--hairline); margin:8px 0}
+  .card{background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:16px 18px}
+  .card h3{margin:0 0 4px; font-size:15.5px; font-weight:650}
+  .card p{margin:6px 0 0; color:var(--ink-2)}
+  .scroll{overflow-x:auto}
+  table{border-collapse:collapse; width:100%; min-width:860px}
+  th,td{text-align:left; padding:8px 12px 8px 0; border-bottom:1px solid var(--hairline); font-size:14px; color:var(--ink-2); vertical-align:top}
+  th{color:var(--ink-muted); font-weight:600; font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; vertical-align:bottom}
+  td b{color:var(--ink); font-weight:650}
+  td.num, th.num{font-variant-numeric:tabular-nums; text-align:right; white-space:nowrap}
+  tr:last-child td{border-bottom:0}
+  .pill{display:inline-block; font-size:12px; font-weight:650; padding:2px 9px; border-radius:999px; white-space:nowrap}
+  .pill.prod{background:var(--good-bg); color:var(--good)}
+  .pill.watch{background:var(--warn-bg); color:var(--warn)}
+  .pill.ret{background:var(--off-bg); color:var(--off)}
+  .defs{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:14px 0 0}
+  @media (max-width:760px){ .defs{grid-template-columns:1fr} }
+  .defs div{font-size:13.5px; color:var(--ink-2); border-left:2px solid var(--hairline); padding-left:10px}
+  .defs b{color:var(--ink)}
+  .log{list-style:none; margin:0; padding:0}
+  .log li{display:grid; grid-template-columns:104px 150px 1fr; gap:6px 14px; padding:10px 0; border-bottom:1px solid var(--hairline); font-size:14.5px; color:var(--ink-2)}
+  .log li:last-child{border-bottom:0}
+  .log .d{font-variant-numeric:tabular-nums; color:var(--ink-muted)}
+  .log .k{font-weight:650; color:var(--ink)}
+  @media (max-width:700px){ .log li{grid-template-columns:1fr} }
+  .two{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .three{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media (max-width:860px){ .three{grid-template-columns:1fr} }
+  @media (max-width:760px){ .two{grid-template-columns:1fr} }
+  .provenance{font-size:12.5px; color:var(--ink-muted); margin-top:12px; line-height:1.55}
+  footer{padding:18px 0 46px; color:var(--ink-muted); font-size:13.5px}
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <div class="masthead">
+    <div class="name">Rich Bielonko <span>· Data &amp; AI Governance Leader</span></div>
+    <div class="meta-links"><a href="./">Governance by design</a> · <a href="https://www.linkedin.com/in/richard-bielonko/" rel="me">LinkedIn ↗</a></div>
+  </div>
+  <hr class="rule">
+  <h1>Every source earns its place</h1>
+  <p class="kicker">
+    My job search system reads postings from outside sources, and each one costs run time and review attention.
+    This page is the inventory of those sources, what each one returns, and the dated record of the reviews
+    that kept, changed or retired them. I am the business user here, so these are the reports I write for myself
+    before I decide.
+  </p>
+</header>
+
+<section class="wrap" id="inventory">
+  <h2>Source inventory</h2>
+  <div class="card scroll">
+    <table>
+      <thead><tr>
+        <th>Source</th><th>Status</th><th>Used by</th>
+        <th class="num">Evaluation yield<br>since Sept 2026</th><th class="num">Evaluation yield<br>recent 30 days</th>
+        <th class="num">Conversion</th><th>Review outcome</th>
+      </tr></thead>
+      <tbody>
+      <!-- INVENTORY:START -->
+      <tr><td><b>Hiring Cafe</b></td><td><span class="pill prod">Production since 2026-09-03</span></td><td>Daily intake</td><td class="num">12.4%</td><td class="num">10.0%</td><td class="num">38.5%</td><td>Adopted after a live test</td></tr>
+      <tr><td><b>Indeed</b></td><td><span class="pill prod">Production</span></td><td>Daily intake</td><td class="num">7.3%</td><td class="num">7.0%</td><td class="num">58.3%</td><td>Kept 2026-12-03 after a 30-day watch. No connection limits on any run since 2026-11-04, and it is still producing roles worth evaluating</td></tr>
+      <tr><td><b>LinkedIn alerts</b></td><td><span class="pill prod">Production</span></td><td>Daily intake, weekend sweep</td><td class="num">6.7%</td><td class="num">5.3%</td><td class="num">31.7%</td><td>Reviewed monthly</td></tr>
+      <tr><td><b>Employer board watchlist</b></td><td><span class="pill prod">Production</span></td><td>Daily intake</td><td class="num">2.7%</td><td class="num">1.7%</td><td class="num">43.8%</td><td>Reviewed monthly</td></tr>
+      <tr><td><b>Open web search</b></td><td><span class="pill watch">On watch since 2026-12-03</span></td><td>Monday web pass</td><td class="num">4.7%</td><td class="num">n/a</td><td class="num">n/a</td><td>No new postings on four straight Monday runs. It still surfaces company leads, which is why it is on watch and not retired. Decision due at the 2026-12-04 weekly review</td></tr>
+      <tr><td><b>Dice</b></td><td><span class="pill ret">Retired 2026-11-12</span></td><td>Daily intake</td><td class="num">3.7%</td><td class="num">1.8%</td><td class="num">n/a</td><td>Retired on yield. It fell every month and reached zero</td></tr>
+      <tr><td><b>Target Scanner</b></td><td><span class="pill ret">Retired 2026-11-12</span></td><td>Weekly company scan</td><td class="num">0.9%</td><td class="num">0.7%</td><td class="num">n/a</td><td>Retired on yield. Under 1% of what it found was worth evaluating</td></tr>
+      <tr><td><b>ZipRecruiter</b></td><td><span class="pill ret">Retired 2026-08-21</span></td><td>Daily intake</td><td class="num">n/a</td><td class="num">n/a</td><td class="num">n/a</td><td>Retired on data problems: results carried a title but no posting text, links changed on every query so the same job could not be matched to itself, and its last three runs found nothing that had not already arrived elsewhere. Yield is n/a because it ran only before the comparable period</td></tr>
+      <tr><td><b>IAPP career board</b></td><td><span class="pill ret">Retired 2026-12-03</span></td><td>Monday web pass</td><td class="num">0.0%</td><td class="num">0.0%</td><td class="num">n/a</td><td>Retired on yield. No in-scope role on any run, sixth straight zero at the monthly review</td></tr>
+      <!-- INVENTORY:END -->
+      </tbody>
+    </table>
+  </div>
+  <div class="defs">
+    <div><b>Evaluation yield.</b> Of the postings a source brought in, the share that passed screening and earned a written evaluation.</div>
+    <div><b>Conversion.</b> Of the written evaluations a source produced, the share that became applications. Shown only where there are at least ten evaluations to measure.</div>
+    <div><b>On watch.</b> A named concern, measures reported at every weekly review, and a keep or retire date set in advance. <b>n/a</b> means not measurable on a comparable basis.</div>
+  </div>
+  <p class="provenance">
+    Generated from the system of record on <!-- ASOF:START -->2026-12-03<!-- ASOF:END -->. Figures start 2026-09-01 (see "A flaw in my own numbers" below).
+    "Recent 30 days" is the trailing 30 days for a live source and the last 30 days of operation for a retired one.
+    Retired sources stay in the inventory with the date and the reason. Postings I add by hand are left out because I pre-select them, so their yield is not comparable.
+  </p>
+</section>
+
+<section class="wrap" id="retirements">
+  <h2>Two retirements, two different reasons</h2>
+  <div class="three">
+    <div class="card">
+      <h3>Dice: the yield ran out</h3>
+      <p>The data was usable. The source simply stopped surfacing roles worth a closer look. 4.7% of its postings earned a written evaluation in September, 3.3% in October, and none in November.</p>
+      <p>Retired on the trend, with the evidence written into the instruction that removed it.</p>
+    </div>
+    <div class="card">
+      <h3>ZipRecruiter: the data could not be trusted</h3>
+      <p>Its results carried a title and no posting text, so nothing could be evaluated from them. Its links changed on every query, so one job came back with six different links and duplicate matching broke.</p>
+      <p>In its last three runs it found nothing that had not already arrived from another source. The condition for dropping it was written down before it was met.</p>
+    </div>
+    <div class="card">
+      <h3>A flaw in my own numbers</h3>
+      <p>ZipRecruiter's recorded yield looked like the best in the inventory. That was the tell. Until September the system was sourcing and recording postings differently, and every source's early yield reads far too high.</p>
+      <p>So every figure here starts 2026-09-01, and ZipRecruiter, which ran only before that date, shows n/a.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="reviews">
+  <h2>Outcome review log</h2>
+  <div class="card">
+    <ul class="log">
+      <li><span class="d">2026-12-03</span><span class="k">Watch closed, kept</span><span>Indeed. Put on watch in November alongside two low-yield sources, at a time it was also hitting connection limits. A month of clean runs and steady yield later, it earns its place.</span></li>
+      <li><span class="d">2026-12-03</span><span class="k">Source on watch</span><span>Open web search. Four straight Monday runs with no new postings. It still surfaces company leads, so the decision weighs both.</span></li>
+      <li><span class="d">2026-12-03</span><span class="k">Source retired</span><span>IAPP career board. No in-scope role on any run, and the monthly review had just counted its sixth straight zero.</span></li>
+      <li><span class="d">2026-12-01</span><span class="k">Filter changed</span><span>Monthly review. A role that later advanced had slipped past the title filter and reached me through a different alert, so "use case" became a title subject word. Removed two search phrases that matched nothing in three consecutive reviews. Kept a third on my call.</span></li>
+      <li><span class="d">2026-11-12</span><span class="k">Two retired, one on watch</span><span>Dice and the Target Scanner retired on yield. Indeed put on a 30-day watch with a decision date set in advance.</span></li>
+      <li><span class="d">2026-10-04</span><span class="k">Filter changed</span><span>A relevant role was screened out on its title. A back-test found eight titles of the same shape that the rule had missed, so domain-data titles are now screened on the full posting.</span></li>
+      <li><span class="d">2026-09-17</span><span class="k">Source declined</span><span>Evaluated a startup job board as a possible source. Wrong company sizes and no governance roles. Recorded so it is not evaluated again.</span></li>
+      <li><span class="d">2026-09-03</span><span class="k">Source adopted</span><span>Hiring Cafe added to the daily run after a live test (see below).</span></li>
+      <li><span class="d">2026-08-21</span><span class="k">Source retired</span><span>ZipRecruiter, on data problems (see above).</span></li>
+      <li><span class="d">2026-08-10</span><span class="k">Sources dropped</span><span>Two association job boards. Their listing pages could not be found, and the record says "unresolved", not "empty".</span></li>
+    </ul>
+  </div>
+  <p class="provenance">Cadence: a weekly retro, a monthly source and vocabulary review, and a decision sheet for every change. Each entry above traces to a dated decision record.</p>
+</section>
+
+<section class="wrap" id="judgment">
+  <h2>A change I declined to make</h2>
+  <div class="card">
+    <p>The weekly review showed one industry segment responding better than the others. It had only just reached the minimum sample I require before reading a rate, and the gap was not statistically meaningful. I left the scoring weights alone and scheduled two more weeks of observation. A report that says "not enough evidence yet" is still a report.</p>
+  </div>
+</section>
+
+<section class="wrap" id="sourcing">
+  <h2>Sourcing new vendors</h2>
+  <div class="card">
+    <h3>Hiring Cafe: heard about it, tested it, adopted it</h3>
+    <p>I heard about Hiring Cafe by word of mouth. Before it touched the daily run I tested it live: three title searches, 806 postings read, 71 inside my search net, 29 at the seniority I target.</p>
+    <p>The adoption record lists seven behaviors of the site found by testing, the one step that had not been exercised end to end, and the acceptance test for the first production run. Every row is treated as a lead and confirmed on the employer's own page.</p>
+    <p>Three months on it has the highest evaluation yield in the inventory. The same test turned down the next candidate two weeks later.</p>
+  </div>
+</section>
+
+<section class="wrap" id="scale">
+  <h2>At enterprise scale, and where the comparison stops</h2>
+  <div class="two">
+    <div class="card">
+      <h3>What carries over</h3>
+      <p>An external data inventory that shows what is bought and which use case consumes it. Use case metrics a business owner can read in a return review. Retirement rules written before they are needed. A record of what was decided, on what evidence, and when it is next reviewed.</p>
+    </div>
+    <div class="card">
+      <h3>What does not</h3>
+      <p>I am the only business user, so there is no one to persuade but me. The cost is time and compute, with no contracts, use rights or procurement involved. I do not yet measure duplicate or stale-posting rates per source, and ZipRecruiter shows what that gap can hide.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <hr class="rule">
+  <p>Rich Bielonko · Data &amp; AI Governance Leader · <a href="./">Back to Governance by design</a></p>
+</footer>
+</body>
+</html>

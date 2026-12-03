@@ -1,6 +1,6 @@
 # Governance by Design — metrics open items
 
-PROMPT-VERSION: 2026-11-03
+PROMPT-VERSION: 2026-12-03
 
 Carry-forward list for the next stats refresh. Review every item here before
 regenerating `stats.json` and editing the modeled-return block in `index.html`.
@@ -88,7 +88,7 @@ by hand. Data points on file:
 | 2026-07-14 (`63854b0`) | 66 | 29 | 2026-07-10-r2 |
 | 2026-08-05 (`ac19943`) | 194 | 73 | 2026-07-30 |
 | 2026-09-12 (`bd0f24d`) | 699 | 141 | 2026-09-05 |
-| 2026-11-03 (pending push) | 2972 | 292 | 2026-10-31 |
+| 2026-11-03 (`290813b`) | 2972 | 292 | 2026-10-31 |
 
 **Semantics to preserve:** the history is a record of *published* snapshots. The
 two backfilled rows are published snapshots by definition, and the 2026-09-12 row
@@ -185,3 +185,15 @@ guard surfaces drift, it does not prevent it.
   2026-09-12): the "controls added from incidents" count is for controls added
   after a real operational failure, not for a defect in the reporting script
   caught and fixed in the same pass. Counter stays at 3.
+
+---
+
+## 5. 2026-12-03 refresh: carried forward
+
+**Refreshed 2026-12-03** (Rich asked for the figures to be updated with the sixth design decision). Telemetry 4,229 roles / 352 evaluations; 155 application folders (role-level folders under `Applications/`, same convention as 128 on 2026-11-03); haircut and per-task times unchanged. Gross ~1,476 hrs, net ~1,255 at 15%. Generator second run printed OK 4229/352.
+
+**CLOSED 2026-12-03: build-cost figure set to ~32 hrs by Rich** (the added time was mostly the source changes and the Indeed connection issues). Net ~1,255 / 32 = about 39x; the tile says 39x and the prose keeps "on the order of forty times". Original note follows for the record. The page still said ~30 hrs (set 2026-11-03), which gave about 42x. A month of upkeep has passed, so 30 is now a stale input that moves the multiple in Rich's favour. Rich to set the figure before pushing: 35 gives about 36x, 40 gives about 31x. When it changes, update the tile note, the prose ("30 hours", "forty times") and the table row together.
+
+**History line.** `stats-history.jsonl` now has a 2026-12-03 line. Item 2's rule is that the history records published snapshots. If the push happens on a later date, re-run the generator that day so the line matches what went live.
+
+**New page.** `source-inventory.html` has its own generator (`tools/generate_source_inventory.py`) and a private counts file (`source-inventory-data.json`) that must not be pushed. Its figures start 2026-09-01; the reason is in that script's header.
