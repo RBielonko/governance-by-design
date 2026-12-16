@@ -197,3 +197,17 @@ guard surfaces drift, it does not prevent it.
 **History line.** `stats-history.jsonl` now has a 2026-12-03 line. Item 2's rule is that the history records published snapshots. If the push happens on a later date, re-run the generator that day so the line matches what went live.
 
 **New page.** `source-inventory.html` has its own generator (`tools/generate_source_inventory.py`) and a private counts file (`source-inventory-data.json`) that must not be pushed. Its figures start 2026-09-01; the reason is in that script's header.
+
+---
+
+## 6. 2026-12-16 refresh: carried forward
+
+**Refreshed 2026-12-16** with the seventh design decision (Field Guide to Job Search Junk and Junk or Legit?, under `junk/`), Rich's Afternoon 2 decision 1b. Telemetry 4,629 roles / 378 evaluations (generator second run printed OK 4629/378). Applications: 168 role-level folders under `Applications/`, same convention as 155 on 2026-12-03. Haircut, per-task times and build cost (~32 hrs) unchanged. Design decision 7 text approved by Rich as drafted (decision 3a). Gross ~1,609 hrs, net ~1,367 at 15%, about 43x; the prose keeps "on the order of forty times".
+
+**Application count cross-check (Rich 2026-12-16, decision 2a: publish with 168; reconcile before the next refresh).** On 2026-11-03 the folder count and APPLIED + CLOSED_REJECTED + CLOSED_WITHDRAWN agreed (128). Today they differ: 168 folders vs 157 by status. The page uses folders, as before. Some folders may be kickoffs for roles that were not submitted. Still open: find the 11 extra folders before the next refresh.
+
+**CLOSED 2026-12-16: build-cost figure kept at ~32 hrs** (Rich, decision 1a). The two side-project afternoons are showcase work, not upkeep of the search system, so they are not counted in it.
+
+**History line.** `stats-history.jsonl` now has a 2026-12-16 line. If the push happens on a later date, re-run the generator that day so the line matches what went live.
+
+**New pages.** `junk/` (Field Guide page, game, note, boards, PDF) is built by `Side Projects/Junk Field Guide/build_site.py`; never hand-edit its files. Backups of the five Site files as of before this refresh: `_backups/Site_2026-12-16_pre-stats-refresh/`.

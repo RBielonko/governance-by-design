@@ -18,6 +18,12 @@ DESIGN RULES (do not change without an approved decision):
      locally. Nothing reaches the public page until Rich reviews the
      file and pushes it himself.
 
+BEFORE PUBLISHING A REFRESH: read Site/metrics-open-items.md. It carries the
+judgment calls that are not derived by this script -- the modeled-return table in
+index.html (per-task times, application count, review haircut, build cost) is
+hand-maintained and this script does not touch it. The prose/telemetry guard below
+tells you when the summary prose has fallen behind the telemetry.
+
 Usage: python3 generate_stats.py [path-to-Job-Search-folder] [output-path]
 Defaults: parent folder of this script's repo layout may differ; pass paths explicitly.
 """
@@ -96,6 +102,62 @@ def main():
             "instruction_set_version": prompt_version,
         },
     }
+    # --- Guard: reviewed prose must agree with telemetry (open item 4, built 2026-11-03) ---
+    # The summary prose in index.html (roles screened / evaluations) is hand-edited and
+    # no script derives it. On 2026-09-12 a re-run after publish moved stats.json, the
+    # FALLBACK block and the history line ahead of that prose with no signal. Per the
+    # page's own rule, an omitted check and a clean check must not look the same, so
+    # this prints an explicit line either way. It never blocks the write: the prose is
+    # edited after regeneration in a normal refresh, so a WARNING here is expected on
+    # the first run and must be cleared by a second run before pushing.
+    index = OUT.parent / "index.html"
+    t_roles = stats["telemetry"]["roles_screened_against_written_criteria"]
+    t_evals = stats["telemetry"]["written_evaluations_on_file"]
+    if index.exists():
+        m = re.search(r"screened <b>([\d,]+)</b> roles.*?produced <b>([\d,]+)</b> documented",
+                      index.read_text(encoding="utf-8"), re.S)
+        if m:
+            p_roles, p_evals = (int(m.group(i).replace(",", "")) for i in (1, 2))
+            if (p_roles, p_evals) == (t_roles, t_evals):
+                print(f"OK: prose matches telemetry ({t_roles}/{t_evals})")
+            else:
+                print(f"WARNING: index.html prose says {p_roles}/{p_evals} roles/evaluations but "
+                      f"telemetry is {t_roles}/{t_evals} -- update the reviewed prose before publishing")
+        else:
+            print("WARNING: could not locate the summary prose counts in index.html -- "
+                  "prose/telemetry check NOT performed")
+    else:
+        print("WARNING: index.html not found next to the output -- prose/telemetry check NOT performed")
+
+    # --- History: append before overwriting the snapshot (added 2026-09-12) ---
+    # stats.json is a snapshot; each run used to overwrite the last, so the system
+    # retained no history of its own telemetry and no trend could be drawn from it.
+    # One JSON object per line, appended before OUT is rewritten. Append-only: this
+    # never edits or deletes existing lines. Re-running on the same date replaces
+    # that date's line rather than adding a duplicate, so a same-day correction
+    # doesn't show up as two data points.
+    history = OUT.parent / "stats-history.jsonl"
+    try:
+        lines = []
+        if history.exists():
+            lines = [ln for ln in history.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        kept, replaced = [], False
+        for ln in lines:
+            try:
+                if json.loads(ln).get("generated_at") == stats["generated_at"]:
+                    replaced = True
+                    continue
+            except json.JSONDecodeError:
+                pass  # never drop a line we can't parse
+            kept.append(ln)
+        kept.append(json.dumps(stats, sort_keys=True))
+        history.write_text("\n".join(kept) + "\n", encoding="utf-8")
+        print(f"{'Replaced' if replaced else 'Appended'} {stats['generated_at']} in {history} "
+              f"({len(kept)} data point{'s' if len(kept) != 1 else ''} on file)")
+    except OSError as e:
+        # History is a nice-to-have; never let it block the publish path.
+        print(f"WARNING: could not update {history}: {e}")
+
     OUT.write_text(json.dumps(stats, indent=2) + "\n", encoding="utf-8")
     print(f"Wrote {OUT}")
     print(json.dumps(stats, indent=2))

@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How this was built: Field Guide to Job Search Junk and Junk or Legit? · Rich Bielonko</title>
+<meta name="description" content="How I built the Field Guide to Job Search Junk and the Junk or Legit? game: what I specified, what I changed, what two independent reviews found, and where every number came from.">
+<style>
+:root{--page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink-2:#52514e;--ink-muted:#6b6a66;--hairline:#e1e0d9;--border:rgba(11,11,11,.10);--accent:#2a78d6}
+@media (prefers-color-scheme: dark){:root{--page:#0d0d0d;--surface:#1a1a19;--ink:#fff;--ink-2:#c3c2b7;--ink-muted:#a9a8a2;--hairline:#2c2c2a;--border:rgba(255,255,255,.10);--accent:#3987e5}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:34px 20px 60px}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.top{font-size:14px;margin:0 0 6px}
+h1{font-size:clamp(26px,4.6vw,38px);line-height:1.15;letter-spacing:-.015em;margin:10px 0 8px;font-weight:700}
+.byline{color:var(--ink-muted);font-size:14px;margin:0 0 18px}
+h2{font-size:13px;font-weight:650;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-muted);margin:34px 0 12px;padding-top:22px;border-top:1px solid var(--hairline)}
+p,li{max-width:46em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--hairline)}
+th{font-weight:650;color:var(--ink-2)}
+.scroll{overflow-x:auto}
+.lede{font-size:19px;color:var(--ink-2);max-width:40em}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 8px}
+.links a{display:inline-block;padding:11px 16px;border:1px solid var(--border);border-radius:8px;background:var(--surface);font-weight:600;min-height:44px}
+.links a.main{background:#145C5C;border-color:#145C5C;color:#fff}
+.boards{display:grid;gap:22px;margin-top:26px}
+.boards img{display:block;width:100%;height:auto;border:1px solid var(--hairline);border-radius:10px;background:#f9f9f7}
+footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--hairline);font-size:14px;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="top"><a href="./">Back to the Field Guide</a></p>
+<h1>How this was built: Field Guide to Job Search Junk and Junk or Legit?</h1>
+<p class="byline">Rich Bielonko · 16 December 2026</p>
+<h2>What I specified</h2>
+<p>I set the goals, the audience and the rules before anything was built, and I added more rules as I built each piece.</p>
+<p><strong>Goals.</strong> Try Claude features I had used little, show my skills in a new setting, carry a data governance point I can name out loud, and make something light-hearted.</p>
+<p><strong>Audience.</strong> My LinkedIn network and readers of my Governance by Design page. Everything had to be safe for a hiring manager to read.</p>
+<p><strong>Guardrails I set at the start</strong></p>
+<ol>
+<li>Every posting, company and recruiter shown is invented.</li>
+<li>No specifics from any former employer.</li>
+<li>Every number comes from my own job search tracker, with its source named.</li>
+<li>No dashes as sentence punctuation.</li>
+<li>Nothing is posted or shared by Claude. I control sharing and posting.</li>
+<li>Everything is in my own voice, first person singular.</li>
+</ol>
+<p><strong>Rules I added during the build</strong></p>
+<ul>
+<li>Problems I saw fewer than 10 times go in a footnote, not on a plate.</li>
+<li>Color never carries meaning on its own. Every colored item also has a label.</li>
+<li>Each plate stands alone, with its own denominator, so no number leans on the cover total.</li>
+<li>All visible text uses plain English a LinkedIn reader would understand, with no technical or review jargon.</li>
+<li>The game shows only the four species on the plates. The three footnote species stay out of it.</li>
+<li>Every number in the game is read from the same catalog as the plates, and the game says plainly that every card is invented.</li>
+</ul>
+<h2>What Claude produced</h2>
+<p>I used Claude to build seven things, each one feeding the next.</p>
+<ol>
+<li><strong>A rule catalog.</strong> One entry per species of junk: what it looks like, the rule in my search that catches it, the data quality dimension, and a count with its own denominator. A script builds it from a frozen copy of my tracker, so anyone rerunning it gets the same numbers.</li>
+<li><strong>A small design system.</strong> It takes the palette of my Governance by Design page, adds a teal for controls and a coral for counts, and sets type and layout rules.</li>
+<li><strong>The Field Guide.</strong> A cover, four species plates and a closing plate of controls. Every number, caption and control on the plates is read from the catalog, never typed in by hand.</li>
+<li><strong>The game, Junk or Legit?</strong> Eleven invented job postings to sort into junk or real openings. A miss opens an incident review that names the species, the rule that should have caught it and my real count. A summary screen shows how my system sorts a typical weekday. It is one self-contained file that makes no network calls.</li>
+<li><strong>A daily summary count.</strong> A second script averages 15 weekday runs of my daily search from frozen copies of the run files, so the summary screen can be rebuilt with the same numbers.</li>
+<li><strong>A color-blind check</strong> of the palette, with the results saved so they can be rerun.</li>
+<li><strong>Two independent reviews</strong>, one for each piece, each by a separate Claude agent that had not seen how that piece was built.</li>
+</ol>
+<h2>What I reviewed and changed</h2>
+<p><strong>Field Guide</strong></p>
+<p>The guide started with eight candidate species and shipped with four, because I cut every plate I could not back with a written rule and a fair number.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What I questioned</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A species for scam recruiters</td>
+<td>Struck. My search has no written rule for it, so there was no control to cite.</td>
+</tr>
+<tr>
+<td>Two species seen only 1 and 3 times</td>
+<td>Moved to a footnote under my under-10 rule.</td>
+</tr>
+<tr>
+<td>Two visual directions</td>
+<td>I picked the field incident manual over a naturalist style.</td>
+</tr>
+<tr>
+<td>Whether the palette works for color-blind readers</td>
+<td>Teal darkened, and every colored item now carries a label.</td>
+</tr>
+<tr>
+<td>"We" in the footnote</td>
+<td>Changed to "I" everywhere.</td>
+</tr>
+<tr>
+<td>Whether each count was set against the right total</td>
+<td>Three plates corrected. Tracking links no longer count as reposts, and each plate now shows its own denominator.</td>
+</tr>
+<tr>
+<td>The Phantom Paycheck count of 369</td>
+<td>It measured unknown work models, not wrong claims. A hand review found 7 confirmed contradictions, so it moved to the footnote.</td>
+</tr>
+<tr>
+<td>Whether any other accuracy problem deserved a plate</td>
+<td>A check of listings naming the wrong company found 1 real case, so there is no accuracy plate.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Junk or Legit?</strong></p>
+<p>I reviewed every card and every scripted explanation before the first build, then played it and asked for changes.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What I questioned</th>
+<th>What changed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Whether the three footnote species belonged in the game</td>
+<td>Left out. The game shows only the four species on the plates.</td>
+</tr>
+<tr>
+<td>Invented salaries, dates and req IDs on the cards</td>
+<td>Kept, with a footer saying every card is invented and only the counts in the review and the summary come from my tracker.</td>
+</tr>
+<tr>
+<td>A review line that repeated the verdict on a correct answer</td>
+<td>Shown on misses only, and reworded to “You filed it as Junk but it was Legit.”</td>
+</tr>
+<tr>
+<td>Black and white buttons that made the game feel flat</td>
+<td>Colored buttons, a stamp after each answer, progress dots and an amber header.</td>
+</tr>
+<tr>
+<td>Players who will not sit through 11 cards</td>
+<td>A summary screen anyone can skip to, with the daily figures and the four species.</td>
+</tr>
+<tr>
+<td>A headline like “25 of 30 roles are junk”</td>
+<td>Rejected. Most roles my system already knows are real postings that are still open, so the summary never calls them junk.</td>
+</tr>
+<tr>
+<td>A best score saved in the player’s browser</td>
+<td>Dropped. Nobody will play long enough to need it.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>What the independent reviewers found</h2>
+<p><strong>Field Guide</strong></p>
+<p>The reviewer found one must-fix problem and ten smaller issues, and I decided each one before release. It also reran every count from the frozen data and got the same numbers, and confirmed the guardrails and the color check.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Severity</th>
+<th>What I did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reposted Fossil counted roles seen on a single day, which cannot be reposts</td>
+<td>Must fix</td>
+<td>Counted only roles seen on more than one day: 332 became 282.</td>
+</tr>
+<tr>
+<td>Ghost Posting overstated the weekly recheck</td>
+<td>Should fix</td>
+<td>Reworded to the roles the rule actually covers.</td>
+</tr>
+<tr>
+<td>Ghost Posting total included roles never rechecked</td>
+<td>Should fix</td>
+<td>Reworded the total as roles that got past my first screen.</td>
+</tr>
+<tr>
+<td>Closing plate cited run logs that no plate uses</td>
+<td>Should fix</td>
+<td>Removed the reference.</td>
+</tr>
+<tr>
+<td>Records said the cutoff and a spot-check were still pending</td>
+<td>Should fix</td>
+<td>Records corrected. I accepted the reviewer's check of all 9 contradiction records in place of my spot-check.</td>
+</tr>
+<tr>
+<td>Plate text was typed in by hand, not read from the catalog</td>
+<td>Minor</td>
+<td>The plates now read every number and caption from the catalog.</td>
+</tr>
+<tr>
+<td>Identical Twin: an added detail, a missing qualifier, and one job board counted twice under two web addresses</td>
+<td>Minor</td>
+<td>Fixed all three: 627 became 622.</td>
+</tr>
+<tr>
+<td>Identical Twin could also show 18 caught duplicates</td>
+<td>Minor</td>
+<td>No change.</td>
+</tr>
+<tr>
+<td>Species names in title case</td>
+<td>Minor</td>
+<td>Kept as proper names.</td>
+</tr>
+<tr>
+<td>Cover illustrations had no alt text</td>
+<td>Minor</td>
+<td>Added.</td>
+</tr>
+<tr>
+<td>Small inconsistencies in my tracker's own records</td>
+<td>Minor</td>
+<td>Logged for my next tracker cleanup. None affects a plate.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Junk or Legit?</strong></p>
+<p>The second reviewer played every card both ways, rendered the game at phone size, confirmed it makes no network calls and searched every invented company name. None is a real company. It found one must-fix problem and fourteen smaller issues, and I approved a fix for each.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Severity</th>
+<th>What I did</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The summary said its figures came from employer job boards only, but most new roles came from job boards and alerts</td>
+<td>Must fix</td>
+<td>Reworded the note, and the summary now says weekday runs.</td>
+</tr>
+<tr>
+<td>The footer said only the review counts came from my tracker</td>
+<td>Should fix</td>
+<td>The footer now covers the summary too.</td>
+</tr>
+<tr>
+<td>On phones the answer stamp covered the job title</td>
+<td>Should fix</td>
+<td>Moved the stamp onto the answered buttons.</td>
+</tr>
+<tr>
+<td>Two figures on the summary were typed in rather than computed</td>
+<td>Should fix</td>
+<td>Both are computed now, and the build stops if the data no longer fits the wording.</td>
+</tr>
+<tr>
+<td>Rule names used jargon such as “canonical key dedupe”</td>
+<td>Should fix</td>
+<td>Reworded in plain English in the game and on the plates.</td>
+</tr>
+<tr>
+<td>Reposted Fossil counted one posting twice when a page name was added to its web address, and counted one job on two of an employer’s career sites as a repost</td>
+<td>Minor</td>
+<td>Fixed how posting IDs are read: 282 became 275 on the plate and in the game.</td>
+</tr>
+<tr>
+<td>Ghost Posting total included 18 duplicate records</td>
+<td>Minor</td>
+<td>Left them out: 417 became 399.</td>
+</tr>
+<tr>
+<td>Seven wording, focus, layout and file details</td>
+<td>Minor</td>
+<td>All fixed.</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Where every number came from</h2>
+<p>Every number comes from frozen copies of my job search tracker and my daily run files, taken after my 15 December 2026 run. Two scripts rebuild all of them from those copies, and the game shows the same species counts as the plates.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Where it appears</th>
+<th>Number</th>
+<th>What it counts</th>
+<th>Out of</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cover</td>
+<td>4,589</td>
+<td>Roles logged in my tracker since I started it in April 2026</td>
+<td>(overall scale)</td>
+</tr>
+<tr>
+<td>Reposted Fossil</td>
+<td>275</td>
+<td>Roles reposted on the same site under a new posting ID</td>
+<td>2,467 roles I saw on more than one day</td>
+</tr>
+<tr>
+<td>Identical Twin</td>
+<td>622</td>
+<td>Roles that reached my search through more than one site</td>
+<td>4,589 roles in my tracker</td>
+</tr>
+<tr>
+<td>Ghost Posting</td>
+<td>42</td>
+<td>Roles closed out on positive proof the posting was gone</td>
+<td>399 roles that got past my first screen</td>
+</tr>
+<tr>
+<td>Shape-Shifter Link</td>
+<td>30</td>
+<td>Older records still holding an expiring link</td>
+<td>236 roles saved before the rule existed</td>
+</tr>
+<tr>
+<td>Footnote</td>
+<td>1, 3 and 7</td>
+<td>Aggregator pages posing as jobs, pages that failed to render, and listings the employer's page contradicted</td>
+<td>Left off the plates as low counts</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 7 contradictions came from a hand review of the notes in my tracker, so they set a floor rather than a full count.</p>
+<p>The game’s summary screen averages 15 weekday runs, 25 November to 15 December 2026.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Line on the summary</th>
+<th>Number</th>
+<th>What it counts</th>
+<th>Total behind it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checked on a typical weekday</td>
+<td>about 650</td>
+<td>The three lines below added together, rounded to the nearest 50</td>
+<td>All three below</td>
+</tr>
+<tr>
+<td>Already known, kept off my new list</td>
+<td>about 612</td>
+<td>Roles my system had already seen, found again on employer career sites</td>
+<td>9,180 over 15 runs</td>
+</tr>
+<tr>
+<td>New, but not a fit</td>
+<td>about 35</td>
+<td>New roles read and screened out</td>
+<td>531 over 15 runs</td>
+</tr>
+<tr>
+<td>Reached me as real candidates</td>
+<td>one or two</td>
+<td>Roles passed to me as candidates</td>
+<td>18 over the 12 runs that kept a candidates file</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The governance point</h2>
+<p>I built two small, light-hearted things the way I would govern a real data product.</p>
+<ul>
+<li><strong>One definition, many consumers.</strong> The catalog is the single source. The plates, the closing table, the game’s reviews and its summary all read from it.</li>
+<li><strong>Controls traced to sources.</strong> Every plate names the written rule that catches its species. A species with no written rule did not ship.</li>
+<li><strong>A human approval at every gate.</strong> I approved the catalog, the design direction, every card, every scripted explanation and every change to a number before it shipped.</li>
+<li><strong>An independent check before release.</strong> Each piece had a reviewer that had not seen it built. Both reran the numbers, and both found a real counting error, which I fixed before release.</li>
+</ul>
+<p>The biggest lesson was that a number can be accurate and still mislead. Three of my first counts needed fixing although none was made up: one counted tracking links as reposts, one measured unknown work models instead of wrong claims, and one sat against a total far too large. Fixing the denominators mattered more than any design choice.</p>
+<p>The game added a second lesson: a right number still needs a right label. My daily figures were correct, but the note under them named the wrong sources until the second reviewer caught it.</p>
+<footer><p><a href="../">Governance by Design</a> · <a href="https://www.linkedin.com/in/richard-bielonko/" rel="me">LinkedIn</a></p></footer>
+</div>
+</body>
+</html>
