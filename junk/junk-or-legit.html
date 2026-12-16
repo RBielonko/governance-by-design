@@ -21,7 +21,7 @@ html,body{margin:0;background:#F9F9F7;color:#1A1A19;font-family:'Plex Sans',syst
 .pip.hit{background:#145C5C;border-color:#145C5C;color:#fff}
 .pip.mis{background:#B8402E;border-color:#B8402E;color:#fff}
 h1{font-size:44px;line-height:1.1;font-weight:500;letter-spacing:-0.5px;margin:28px 0 12px}
-h2:focus{outline:none} h2{font-size:26px;line-height:1.2;font-weight:500;margin:6px 0 2px}
+h1:focus,h2:focus{outline:none} h2{font-size:26px;line-height:1.2;font-weight:500;margin:6px 0 2px}
 h3{font-size:20px;font-weight:500;margin:28px 0 10px}
 p{margin:0 0 12px}
 .lede{font-size:19px;color:#6B6A66}
@@ -96,6 +96,7 @@ function status(){ const n=st.order.length; document.getElementById('status').te
 function foot(){ const f=el('div','foot'); f.append(el('p',null,D.footer)); f.append(el('p',null,`Counts as of ${D.asof}.`)); return f; }
 function screen(...kids){ app.replaceChildren(...kids, foot()); status(); window.scrollTo(0,0); }
 function guideLink(){ const p=el('p','guide'); const a=el('a',null,'See the Field Guide to Job Search Junk'); a.href='./'; p.append(a); return p; }
+function settle(e){ e.tabIndex=-1; e.focus({preventScroll:true}); window.scrollTo(0,0); }
 function skip(text){ const b=el('button','link',text||'Skip to the summary'); b.onclick=summary; return b; }
 function pips(){
   const r=el('div','pips'); r.id='pips'; const n=st.order.length;
@@ -131,7 +132,7 @@ function show(){
   btns.append(j,l); card.append(btns);
   card.append(el('p','keys','Keyboard: J for Junk, L for Legit.'));
   const out=el('div'); out.id='out'; out.setAttribute('aria-live','polite');
-  screen(pips(),card,out,skip()); h2.focus();
+  screen(pips(),card,out,skip()); settle(h2);
 }
 
 function line(box,k,v,cls){ box.append(el('span','k',k)); box.append(el('span',cls||null,v)); }
@@ -207,7 +208,7 @@ function summary(){
   const row=el('div','row');
   if(st.playing && st.i<st.order.length){ const back=el('button','go','Back to my cards'); back.onclick=()=>{ if(st.answered) advance(); else show(); }; const again=el('button','ghost','Start over'); again.onclick=newGame; row.append(back,again); }
   else { const play=el('button','go','Play a few cards'); play.onclick=newGame; row.append(play); }
-  screen(h,p,f,note,h3,list,row,guideLink()); row.firstChild.focus();
+  screen(h,p,f,note,h3,list,row,guideLink()); settle(h);
 }
 
 function done(){
@@ -225,7 +226,7 @@ function done(){
   const again=el('button','go','Play again'); again.onclick=newGame;
   const r=el('div','row'); r.append(again, skip('See the summary'));
   kids.push(r, guideLink());
-  screen(...kids); status(); again.focus();
+  screen(...kids); status(); settle(h);
 }
 
 document.addEventListener('keydown',e=>{
