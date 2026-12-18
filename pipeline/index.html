@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Governance built in, not bolted on · Rich Bielonko</title>
+<meta name="description" content="A 16-second animation of how I think about data governance: a check built into the pipeline catches a bad record, gets it fixed and re-validated, and never stops good data.">
+<meta property="og:title" content="Governance built in, not bolted on">
+<meta property="og:description" content="A 16-second animation: a built-in check catches a bad record, it is fixed and re-validated, and good data never stops moving.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rbielonko.github.io/governance-by-design/pipeline/">
+<meta property="og:image" content="https://rbielonko.github.io/governance-by-design/pipeline/poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--page:#f9f9f7;--surface:#fcfcfb;--ink:#1a1a19;--ink-2:#3e3d3a;--ink-muted:#6b6a66;--hairline:#e1e0d9;--teal:#145c5c;--teal-bg:#e1f0ef;--amber-bg:#fbefd3;--amber-ink:#8a5a00}
+@media (prefers-color-scheme: dark){:root{--page:#0d0d0d;--surface:#1a1a19;--ink:#f5f5f2;--ink-2:#c3c2b7;--ink-muted:#a9a8a2;--hairline:#2c2c2a;--teal:#5fc4c4;--teal-bg:#0f2e2e;--amber-bg:#3a2c08;--amber-ink:#f0c25a}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--page);color:var(--ink);font:400 16px/1.6 "IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 56px}
+a{color:var(--teal);text-decoration:underline;text-underline-offset:2px}
+a:hover{color:var(--ink)}
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 18px;padding:22px 0 14px;border-bottom:1px solid var(--hairline)}
+.name{font-size:20px;font-weight:600}
+.name span{color:var(--ink-muted);font-weight:400}
+.nav{display:flex;gap:18px;font-size:14px}
+.kicker{font:500 12px/16px "IBM Plex Mono",ui-monospace,monospace;color:var(--teal);margin:34px 0 8px}
+h1{margin:0 0 12px;font-size:clamp(30px,4.6vw,44px);line-height:1.12;font-weight:600;letter-spacing:-.01em}
+.lede{margin:0 0 26px;max-width:46em;font-size:18px;color:var(--ink-2)}
+.film{position:relative;border:1px solid var(--hairline);border-radius:16px;overflow:hidden;background:#f9f9f7}
+.film video{display:block;width:100%;height:auto;aspect-ratio:16/9}
+.toggle{position:absolute;right:12px;bottom:12px;min-height:44px;min-width:44px;padding:0 14px;border:1px solid rgba(26,26,25,.2);border-radius:8px;background:rgba(252,252,251,.92);color:#1a1a19;font:500 13px/1 "IBM Plex Mono",ui-monospace,monospace;cursor:pointer}
+.toggle:focus-visible{outline:3px solid #145c5c;outline-offset:2px}
+.caption{margin:10px 0 0;font-size:13px;color:var(--ink-muted)}
+.cols{display:flex;flex-wrap:wrap;gap:48px;margin-top:48px}
+.cols>section{flex:1 1 380px}
+h2{margin:0 0 6px;font:500 12px/16px "IBM Plex Mono",ui-monospace,monospace;color:var(--ink-muted);letter-spacing:.06em;text-transform:uppercase}
+.note{margin:0 0 4px;font-size:14px;color:var(--ink-muted)}
+.row{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--hairline)}
+.row .ic{flex:none;width:44px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.row b{display:block;font-weight:600;font-size:15px}
+.row span{font-size:14px;line-height:21px;color:var(--ink-muted)}
+.cards{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:10px;padding:16px}
+.card b{display:block;font-weight:600;font-size:16px;line-height:22px}
+.card p{margin:4px 0 0;font-size:15px;line-height:22px;color:var(--ink-2)}
+details{margin-top:36px;border-top:1px solid var(--hairline);padding-top:16px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details ol{margin:8px 0 0;padding-left:22px;color:var(--ink-2);max-width:46em}
+details li{margin:6px 0}
+.built{margin-top:36px;padding:18px 20px;background:var(--teal-bg);border-radius:10px}
+.built .k{font:500 12px/16px "IBM Plex Mono",ui-monospace,monospace;color:var(--teal);margin-bottom:6px}
+.built p{margin:0;font-size:15px;line-height:22px}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--hairline);font-size:14px;color:var(--ink-muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="mast">
+  <div class="name">Rich Bielonko <span>· Data &amp; AI Governance Leader</span></div>
+  <nav class="nav"><a href="../">Governance by Design</a><a href="https://www.linkedin.com/in/richard-bielonko/" rel="me">LinkedIn</a></nav>
+</header>
+<main>
+<div class="kicker">Short film / 16 seconds / loops</div>
+<h1>Governance built in, not bolted on</h1>
+<p class="lede">A short animation of how I think about data governance. A check built into the pipeline catches a bad record, sends it off to be fixed, and never stops good data on its way to the people making decisions.</p>
+
+<figure class="film" style="margin:0">
+  <video id="film" autoplay muted loop playsinline preload="metadata" poster="poster.jpg" aria-describedby="film-steps">
+    <source src="governance-built-in.mp4" type="video/mp4">
+    <source src="governance-built-in.webm" type="video/webm">
+  </video>
+  <button class="toggle" id="toggle" type="button" aria-pressed="false">Pause</button>
+</figure>
+<p class="caption">No sound needed. A step-by-step description of the film is below.</p>
+
+<div class="cols">
+  <section>
+    <h2>How to read it</h2>
+    <p class="note">Each kind of block differs in shape and brightness, not color alone.</p>
+    <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3,5 9,2 20,4 22,11 19,21 11,22 4,19 2,12" fill="#D9D8D1" stroke="#1A1A19" stroke-width="1.6"/></svg></div><div><b>Raw data</b><span>Rough, uneven block in light gray. It has not been shaped yet.</span></div></div>
+    <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#0072B2"/></svg></div><div><b>Modeled data</b><span>Clean cube in deep blue. Every block now has the same shape and moves in step.</span></div></div>
+    <div class="row"><div class="ic"><svg width="40" height="40" viewBox="0 0 38 38" aria-hidden="true"><circle cx="19" cy="19" r="17" fill="none" stroke="currentColor" stroke-width="2"/><rect x="9" y="9" width="20" height="20" rx="5" fill="#DF9000"/><polyline points="14,10 19,18 16,21 22,28" fill="none" stroke="#1A1A19" stroke-width="2.4"/></svg></div><div><b>Flagged record</b><span>Cracked block, turned orange, with a ring around it. The check caught a problem.</span></div></div>
+    <div class="row"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="#0072B2"/></svg></div><div><b>Corrected record</b><span>The crack closes in the repair bay. It runs through Validate again, earns its check mark, and rejoins as an ordinary blue cube.</span></div></div>
+    <div class="row"><div class="ic"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#E1F0EF" stroke="#1A1A19" stroke-width="2"/><polyline points="6.5,11.5 9.5,14.5 15.5,7.5" fill="none" stroke="#1A1A19" stroke-width="2.2"/></svg><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#DF9000" stroke="#1A1A19" stroke-width="2"/><rect x="10" y="5" width="2.2" height="8" fill="#1A1A19"/><rect x="10" y="14.6" width="2.2" height="2.2" fill="#1A1A19"/></svg></div><div><b>Scan marks</b><span>Validate gives every record a mark: a check mark when it passes, an exclamation mark when it flags a problem.</span></div></div>
+  </section>
+  <section>
+    <h2>What I want you to notice</h2>
+    <div class="cards">
+      <div class="card"><b>The gate never stops the line</b><p>Every record goes through the gate and nothing goes around it, yet good data keeps moving at full speed. That is the difference between a control and red tape.</p></div>
+      <div class="card"><b>A fix goes back through the checks</b><p>The flagged record is pulled aside, fixed, then runs through Validate again. A fix is not trusted until it passes the same checks as everything else.</p></div>
+      <div class="card"><b>What ships can be trusted</b><p>Published records lock into a structure that holds. That is the payoff: decisions made on data people do not have to second-guess.</p></div>
+    </div>
+  </section>
+</div>
+
+<details>
+  <summary>Describe the film, step by step</summary>
+  <ol id="film-steps">
+    <li>Rough gray blocks of raw data enter at Ingest and move along a track.</li>
+    <li>At Transform each block reshapes into a clean blue cube. One of them carries a faint crack.</li>
+    <li>At Validate a scan checks every block. Each one that passes gets a check mark. The cracked block makes the scan flash, gets an exclamation mark, turns orange and gains a ring.</li>
+    <li>The flagged block slides sideways into a repair bay. The other blocks keep moving through the governance gate without slowing down.</li>
+    <li>In the bay the crack closes and the block turns blue again.</li>
+    <li>It rides a side lane back onto the track before Validate, passes the scan, and earns its check mark.</li>
+    <li>Every block, the repaired one included, passes through the gate and stacks into a solid structure at Publish. The repaired block is the last one placed.</li>
+    <li>A closing card reads "Governance built in, not bolted on." Then the loop starts again.</li>
+  </ol>
+</details>
+
+<div class="built">
+  <div class="k">How this was built</div>
+  <p>I wrote down the intent first: what the scene tells a viewer, and what it deliberately leaves out. I approved that brief before any design work, then had Claude build and render the scene in Blender. Every block type and scan mark was checked in grayscale and in color-blindness simulations before release.</p>
+</div>
+</main>
+<footer>Rich Bielonko · <a href="../">Back to Governance by Design</a></footer>
+</div>
+<script>
+(function(){
+  var v=document.getElementById('film'), b=document.getElementById('toggle');
+  function set(playing){ b.textContent=playing?'Pause':'Play'; b.setAttribute('aria-pressed', playing?'false':'true'); }
+  b.addEventListener('click',function(){ if(v.paused){ v.play(); } else { v.pause(); } });
+  v.addEventListener('play',function(){ set(true); }); v.addEventListener('pause',function(){ set(false); });
+  var mq=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)');
+  function apply(){ if(mq&&mq.matches){ v.pause(); v.removeAttribute('autoplay'); set(false);} }
+  apply(); if(mq&&mq.addEventListener){ mq.addEventListener('change',apply); }
+})();
+</script>
+</body>
+</html>
